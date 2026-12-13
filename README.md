@@ -1,5 +1,7 @@
 # JiJihack 1.0.4 · Rebuild
 
+[![build](https://github.com/YOUR_NAME/YOUR_REPO/actions/workflows/build.yml/badge.svg)](https://github.com/YOUR_NAME/YOUR_REPO/actions/workflows/build.yml)
+
 把一份 **CFR 反编译**出来的 Minecraft 1.21.11 Fabric 客户端，修回成能 `gradlew build` 的完整工程。
 
 > **English**: A decompiled Minecraft 1.21.11 Fabric client (JiJihack / LaLaHack) restored into a buildable Gradle project. Verified: `BUILD SUCCESSFUL`, 792/792 classes pass `-Xverify:all`, 18/18 self-tests, 208/208 artifact checks. **Not verified**: in-game runtime behavior.
