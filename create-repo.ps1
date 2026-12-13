@@ -37,7 +37,10 @@ param(
     [switch]$DiagnoseOnly,
 
     [string]$Name,
-    [string]$Email
+    [string]$Email,
+
+    # 推送前把已有提交的作者从占位身份重写成 -Name/-Email
+    [switch]$RewriteAuthors
 )
 
 $ErrorActionPreference = 'Stop'
@@ -177,6 +180,14 @@ $env:PATH = (Split-Path $git) + ';' + $env:PATH
 
 if ($Name)  { & $git config user.name  $Name }
 if ($Email) { & $git config user.email $Email }
+
+if ($RewriteAuthors) {
+    if (-not $Name -or -not $Email) { throw '-RewriteAuthors 需要同时给 -Name 和 -Email' }
+    Write-Host "      重写历史提交作者 ..."
+    & $git rebase --root --exec "git commit --amend --reset-author --no-edit" 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw '重写作者失败，先看 git status' }
+    & $git log --format='      %h  %an <%ae>'
+}
 
 $url = "https://github.com/$($me.login)/$Repo.git"
 $existing = (& $git remote) 2>$null
