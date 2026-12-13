@@ -1,0 +1,1016 @@
+[
+  {
+    "path": "LICENSE_LaLaHack",
+    "original_sha256": "254a0e39c4753f45ed2bc2ed846f39d8ee0d92be79df097a419436e98887499d",
+    "rebuilt_sha256": "254a0e39c4753f45ed2bc2ed846f39d8ee0d92be79df097a419436e98887499d",
+    "changed": false
+  },
+  {
+    "path": "META-INF/MANIFEST.MF",
+    "original_sha256": "d45d61a68167959bd54216a3771446168be99eeae6a01a6eaaa82b02cc68d791",
+    "rebuilt_sha256": "d45d61a68167959bd54216a3771446168be99eeae6a01a6eaaa82b02cc68d791",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/catformat-core-2.1.0.jar",
+    "original_sha256": "44fd908d1d8406ab9081a4c10bc4a0d6339d010b428804b0e716f8d845fa73d4",
+    "rebuilt_sha256": "44fd908d1d8406ab9081a4c10bc4a0d6339d010b428804b0e716f8d845fa73d4",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/catformat-fabric-2.1.0.jar",
+    "original_sha256": "06f1ee2326c78588d85098040f631522878ca3a3ed38c2b09aceccc5e8fd9cae",
+    "rebuilt_sha256": "06f1ee2326c78588d85098040f631522878ca3a3ed38c2b09aceccc5e8fd9cae",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/core-3.5.2.jar",
+    "original_sha256": "bea8aa6bb86c654595aede543b0af05fd587c9bb5366e554026dcf4308524c76",
+    "rebuilt_sha256": "bea8aa6bb86c654595aede543b0af05fd587c9bb5366e554026dcf4308524c76",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/jlayer-1.0.1.4.jar",
+    "original_sha256": "8e2cccbf341fa05449cf16c4330211a3cb0c367be5350e5b5909f9563e135445",
+    "rebuilt_sha256": "8e2cccbf341fa05449cf16c4330211a3cb0c367be5350e5b5909f9563e135445",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/jna-5.17.0.jar",
+    "original_sha256": "65986c6d13593f1cfb8fd7d1d5437d43a7d28f377c53df50f49f56b9581d7f55",
+    "rebuilt_sha256": "65986c6d13593f1cfb8fd7d1d5437d43a7d28f377c53df50f49f56b9581d7f55",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/jna-platform-5.17.0.jar",
+    "original_sha256": "2fe0f6b4ae27005f1eaead85114a3b7d1fa268c3fbc1e1fae8b34ec75e6c0eec",
+    "rebuilt_sha256": "2fe0f6b4ae27005f1eaead85114a3b7d1fa268c3fbc1e1fae8b34ec75e6c0eec",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/skija-shared-0.116.5.jar",
+    "original_sha256": "f4708fd05bc3636fad138e79b9a89996c0f376458e81ddf5a0a2d5fd3b5c298f",
+    "rebuilt_sha256": "f4708fd05bc3636fad138e79b9a89996c0f376458e81ddf5a0a2d5fd3b5c298f",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/skija-windows-x64-0.116.5.jar",
+    "original_sha256": "9194020d50786e908b98a4335b580a85c487e79863f8e0792e71960fe6b9553c",
+    "rebuilt_sha256": "9194020d50786e908b98a4335b580a85c487e79863f8e0792e71960fe6b9553c",
+    "changed": false
+  },
+  {
+    "path": "META-INF/jars/types-0.2.0.jar",
+    "original_sha256": "b973e052e87e446974e2a4009c3100a11344c556a28adfe5ecb3d384f97af956",
+    "rebuilt_sha256": "b973e052e87e446974e2a4009c3100a11344c556a28adfe5ecb3d384f97af956",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/ciallo.png",
+    "original_sha256": "8ac8ebdfd1fba6370b56a16537c9d814d9d0f4700e4e62c3ff3778cea24fb4d4",
+    "rebuilt_sha256": "8ac8ebdfd1fba6370b56a16537c9d814d9d0f4700e4e62c3ff3778cea24fb4d4",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/creeper.png",
+    "original_sha256": "d710ddac9cdb0dbcf34d47f4e0813bd99f35a701344a871ade37182aaae965a6",
+    "rebuilt_sha256": "d710ddac9cdb0dbcf34d47f4e0813bd99f35a701344a871ade37182aaae965a6",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/haochen.png",
+    "original_sha256": "fee9f03fea93e2151ec27c87664f056aae8b27875fbbce3e123727b93532fa2c",
+    "rebuilt_sha256": "fee9f03fea93e2151ec27c87664f056aae8b27875fbbce3e123727b93532fa2c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/monv.png",
+    "original_sha256": "67344d4a7af862484304213142582e3354c8e6d6127bdda20c37e7e738844ed2",
+    "rebuilt_sha256": "67344d4a7af862484304213142582e3354c8e6d6127bdda20c37e7e738844ed2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/rinan.png",
+    "original_sha256": "6a570e1af98882d9179a7eced373b86b3ca27bb1934f5f4606893e7e7a486fbf",
+    "rebuilt_sha256": "6a570e1af98882d9179a7eced373b86b3ca27bb1934f5f4606893e7e7a486fbf",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/xingye.png",
+    "original_sha256": "706f17da8a8ef3d7a0b60e39b5a5a3074b6e2773714349142f5bbf1fb1cd5135",
+    "rebuilt_sha256": "706f17da8a8ef3d7a0b60e39b5a5a3074b6e2773714349142f5bbf1fb1cd5135",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/cape/zhenxun.png",
+    "original_sha256": "6028c17d407427275d80a9d80b4f4be3e4339c9b9c3e70c466a6568e2dac0bd0",
+    "rebuilt_sha256": "6028c17d407427275d80a9d80b4f4be3e4339c9b9c3e70c466a6568e2dac0bd0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/borel-regular.ttf",
+    "original_sha256": "4a9ab5531d388b297ab899d8cdec4f256c3ce8035b2c8c4fa63d6f64668b96d9",
+    "rebuilt_sha256": "4a9ab5531d388b297ab899d8cdec4f256c3ce8035b2c8c4fa63d6f64668b96d9",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/default.json",
+    "original_sha256": "f33813b36f42c704212372ad27fb3be7c0a6ed351e58558f96b438d799b2423c",
+    "rebuilt_sha256": "f33813b36f42c704212372ad27fb3be7c0a6ed351e58558f96b438d799b2423c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/default.ttf",
+    "original_sha256": "b34cbb71d75b84eb4925f51e050249f65fb3e3550133aba0a4c161c6820aec82",
+    "rebuilt_sha256": "b34cbb71d75b84eb4925f51e050249f65fb3e3550133aba0a4c161c6820aec82",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/font.otf",
+    "original_sha256": "f1c5928559cdd5c095122b63260e7d81ac104e5343eaf0bd30ff447c3996205c",
+    "rebuilt_sha256": "f1c5928559cdd5c095122b63260e7d81ac104e5343eaf0bd30ff447c3996205c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/font.ttf",
+    "original_sha256": "6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944",
+    "rebuilt_sha256": "6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/hoprc.ttf",
+    "original_sha256": "d91f680b870855d50619f72a1e597d2af5f068535e610a4fc95e5e53bab93449",
+    "rebuilt_sha256": "d91f680b870855d50619f72a1e597d2af5f068535e610a4fc95e5e53bab93449",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/hyw.ttf",
+    "original_sha256": "4a9ab5531d388b297ab899d8cdec4f256c3ce8035b2c8c4fa63d6f64668b96d9",
+    "rebuilt_sha256": "4a9ab5531d388b297ab899d8cdec4f256c3ce8035b2c8c4fa63d6f64668b96d9",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/icon.ttf",
+    "original_sha256": "c86e466d31ccd6f33e46609e531d8edef8859b28edb0bc994f16405c6a7b5ee6",
+    "rebuilt_sha256": "c86e466d31ccd6f33e46609e531d8edef8859b28edb0bc994f16405c6a7b5ee6",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/iconn.ttf",
+    "original_sha256": "014921bcefcbc763151a86beca4a4a53b572494aad2c38787f20e58a8d5f350d",
+    "rebuilt_sha256": "014921bcefcbc763151a86beca4a4a53b572494aad2c38787f20e58a8d5f350d",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/icons.ttf",
+    "original_sha256": "2018ce73aea383668a8ba3a38241aaf13811323636ea75a62138777071816fd4",
+    "rebuilt_sha256": "2018ce73aea383668a8ba3a38241aaf13811323636ea75a62138777071816fd4",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/jura-light.ttf",
+    "original_sha256": "c607f9ffb2435595f39cd55adc13269e93e0cee24b9dc6f1b17d1fded1d4e710",
+    "rebuilt_sha256": "c607f9ffb2435595f39cd55adc13269e93e0cee24b9dc6f1b17d1fded1d4e710",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/lexend.json",
+    "original_sha256": "c5216d9f9941f490f720fc35900a10472c275ac1b8e8275751a09b2a9a37bf08",
+    "rebuilt_sha256": "c5216d9f9941f490f720fc35900a10472c275ac1b8e8275751a09b2a9a37bf08",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/lexenddeca-regular.ttf",
+    "original_sha256": "11a521eaae0e9c9552a76b27633a089b8c5ff2df1d7eb1f2aff326dcbf50e470",
+    "rebuilt_sha256": "11a521eaae0e9c9552a76b27633a089b8c5ff2df1d7eb1f2aff326dcbf50e470",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/misans.json",
+    "original_sha256": "af45ba338408540ad115d49c17844bb32b80499e1e55bbc67a4f96b1de900dac",
+    "rebuilt_sha256": "af45ba338408540ad115d49c17844bb32b80499e1e55bbc67a4f96b1de900dac",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/google-sans-bold.ttf",
+    "original_sha256": "0674e124a0641e6ef5f6efc7a784d7f29f5fa312bfae03aeac74eb6e49e6d862",
+    "rebuilt_sha256": "0674e124a0641e6ef5f6efc7a784d7f29f5fa312bfae03aeac74eb6e49e6d862",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/google-sans-medium.ttf",
+    "original_sha256": "71d6c3d4c64b365e8ff75999db4ecf5af905a820192b8389bfb606f662a4bf54",
+    "rebuilt_sha256": "71d6c3d4c64b365e8ff75999db4ecf5af905a820192b8389bfb606f662a4bf54",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/google-sans-regular.ttf",
+    "original_sha256": "64a50283f6e4e7edbe355147e44361c115ecac2b9273f7484b1e2b697fbc2d43",
+    "rebuilt_sha256": "64a50283f6e4e7edbe355147e44361c115ecac2b9273f7484b1e2b697fbc2d43",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/google-sans-semibold.ttf",
+    "original_sha256": "7663158b61281b2b0e4af9def1328267c2798e39a185ad72cd0658b2eb83499f",
+    "rebuilt_sha256": "7663158b61281b2b0e4af9def1328267c2798e39a185ad72cd0658b2eb83499f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/harmony.ttf",
+    "original_sha256": "1284f6cc9d51a9fda3a38e1d879e1fc87283d8520ff3a06d94afa3c9993ecf0a",
+    "rebuilt_sha256": "1284f6cc9d51a9fda3a38e1d879e1fc87283d8520ff3a06d94afa3c9993ecf0a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/lira.ttf",
+    "original_sha256": "16c8d86fbab75afaee6463b8e60c456bd8f5a96ed406dd1a50aa4ef12bcf1b61",
+    "rebuilt_sha256": "16c8d86fbab75afaee6463b8e60c456bd8f5a96ed406dd1a50aa4ef12bcf1b61",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/material-symbols-rounded-fill.ttf",
+    "original_sha256": "89498eae78d12c83fbff7a5b467be02b6058d06fd94d59165b1f523dad8859fc",
+    "rebuilt_sha256": "89498eae78d12c83fbff7a5b467be02b6058d06fd94d59165b1f523dad8859fc",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/mi-sans-regular.ttf",
+    "original_sha256": "6aa32ded55e110a95be10080e0c322f2382681cd581c5cbb24f4fd4ce96fbb08",
+    "rebuilt_sha256": "6aa32ded55e110a95be10080e0c322f2382681cd581c5cbb24f4fd4ce96fbb08",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/minecraft-bold.otf",
+    "original_sha256": "62a3173d3d0fb1e7fd836dc08b2c00fab9d0724b77d8a2a0c8341f1b84c1db28",
+    "rebuilt_sha256": "62a3173d3d0fb1e7fd836dc08b2c00fab9d0724b77d8a2a0c8341f1b84c1db28",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/minecraft-italic.otf",
+    "original_sha256": "e6edea0a1c18470fad1e73474b817f251f3aff5b6eb5c595f38f42554bb764d9",
+    "rebuilt_sha256": "e6edea0a1c18470fad1e73474b817f251f3aff5b6eb5c595f38f42554bb764d9",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/minecraft-regular.ttf",
+    "original_sha256": "df936b7e4f1263bdf805c491e622fd7e1f90d2dc8d7bc9c3c8c81825853669bb",
+    "rebuilt_sha256": "df936b7e4f1263bdf805c491e622fd7e1f90d2dc8d7bc9c3c8c81825853669bb",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/regular.otf",
+    "original_sha256": "9e5c9bf14a2978ba8b207ab4cb5bb7d4e8626bde415ca8c4e84e60690ff748fc",
+    "rebuilt_sha256": "9e5c9bf14a2978ba8b207ab4cb5bb7d4e8626bde415ca8c4e84e60690ff748fc",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/regular_bold.otf",
+    "original_sha256": "b2f28f97a027e712c868971bff00a83bf873ead6e0a9fc60c4403994dc86eb8c",
+    "rebuilt_sha256": "b2f28f97a027e712c868971bff00a83bf873ead6e0a9fc60c4403994dc86eb8c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/regular_medium.otf",
+    "original_sha256": "55dcada9dfa1b672b63859d0a9a9e6450a7b45975b4c6e32d8fd53ac0584013a",
+    "rebuilt_sha256": "55dcada9dfa1b672b63859d0a9a9e6450a7b45975b4c6e32d8fd53ac0584013a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/regular_semi.otf",
+    "original_sha256": "2b6cb5187a097187947304347cf22a119d14a637b403a352085eb57b3f1816f6",
+    "rebuilt_sha256": "2b6cb5187a097187947304347cf22a119d14a637b403a352085eb57b3f1816f6",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/next/solid.ttf",
+    "original_sha256": "b97b49fea9f2a6b350431617197a5bc25a11edf81c3044b79439bd4777797dc5",
+    "rebuilt_sha256": "b97b49fea9f2a6b350431617197a5bc25a11edf81c3044b79439bd4777797dc5",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/osakachips.ttf",
+    "original_sha256": "c0a73019fb3c60089f75985ec6094fba5a639df87895a52a81d31ce08dbd5705",
+    "rebuilt_sha256": "c0a73019fb3c60089f75985ec6094fba5a639df87895a52a81d31ce08dbd5705",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/font/urbanist-variablefont_wght.ttf",
+    "original_sha256": "f89e233f98c073486e2095c2a29863f07a78805ce03b1fbdd390ce07ff19c7e8",
+    "rebuilt_sha256": "f89e233f98c073486e2095c2a29863f07a78805ce03b1fbdd390ce07ff19c7e8",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/lang/en_us.json",
+    "original_sha256": "98b89067b55f86fc72c676fc93d577aad58c4169d042cec6c4e30b0fe607f5e6",
+    "rebuilt_sha256": "98b89067b55f86fc72c676fc93d577aad58c4169d042cec6c4e30b0fe607f5e6",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/lang/zh_cn.json",
+    "original_sha256": "ffc5f039c0c2542723b72f2a6eed1b7b5186ddde6ad401480f58a1de2a71e925",
+    "rebuilt_sha256": "ffc5f039c0c2542723b72f2a6eed1b7b5186ddde6ad401480f58a1de2a71e925",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/rendertype_lines_smooth.fsh",
+    "original_sha256": "a5f66eedba4255abb008f1dc6887b0de4f624c2e177f9e7026cdcd290ea4360f",
+    "rebuilt_sha256": "a5f66eedba4255abb008f1dc6887b0de4f624c2e177f9e7026cdcd290ea4360f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/rendertype_lines_smooth.vsh",
+    "original_sha256": "4f44b1c8451a2ceeac155885aab0da8cdfe7c6e76cec0145181e414eba8b464e",
+    "rebuilt_sha256": "4f44b1c8451a2ceeac155885aab0da8cdfe7c6e76cec0145181e414eba8b464e",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/sky_texture.fsh",
+    "original_sha256": "e141afeee85619139878e8c0c45d2b2e9ecf6b492afe660cc12f42492ed4a528",
+    "rebuilt_sha256": "e141afeee85619139878e8c0c45d2b2e9ecf6b492afe660cc12f42492ed4a528",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/sky_texture.vsh",
+    "original_sha256": "b2febc2e7b784b11677a031e6f4cca4215bf66949b87777b56318b30e3aad597",
+    "rebuilt_sha256": "b2febc2e7b784b11677a031e6f4cca4215bf66949b87777b56318b30e3aad597",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/skybox.fsh",
+    "original_sha256": "85ec362203738c9222728185964ad3e4526b732d317abf6a59301b9d7461d7fa",
+    "rebuilt_sha256": "85ec362203738c9222728185964ad3e4526b732d317abf6a59301b9d7461d7fa",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/skybox.vsh",
+    "original_sha256": "770b8b9fc3797a506ef578efdaa01cbde75f59b34f1ec835e1989ea602d31bc3",
+    "rebuilt_sha256": "770b8b9fc3797a506ef578efdaa01cbde75f59b34f1ec835e1989ea602d31bc3",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/world_font.fsh",
+    "original_sha256": "7c53c380c3368b3570f13f18a476ef61c51129f2538fd3f796d445d08c3d3a94",
+    "rebuilt_sha256": "7c53c380c3368b3570f13f18a476ef61c51129f2538fd3f796d445d08c3d3a94",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/core/world_font.vsh",
+    "original_sha256": "26836407c7a5d6b39f670ae3473c27f3d51d3b28184fc0da30a8885374102a93",
+    "rebuilt_sha256": "26836407c7a5d6b39f670ae3473c27f3d51d3b28184fc0da30a8885374102a93",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/bloom.fsh",
+    "original_sha256": "0e93b11fe07ec09ca4693fa1d14f67ac89df19a2112330b37fc7f99f5707077e",
+    "rebuilt_sha256": "0e93b11fe07ec09ca4693fa1d14f67ac89df19a2112330b37fc7f99f5707077e",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/chams-bloom.fsh",
+    "original_sha256": "80161b9cc7e8b9843d0506fad226bb6d302489eb4cd679f4d440f184920f1bd6",
+    "rebuilt_sha256": "80161b9cc7e8b9843d0506fad226bb6d302489eb4cd679f4d440f184920f1bd6",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/circle.fsh",
+    "original_sha256": "71ffa101f399d4b7eb137064d88a8915dc537b9bfb66d21cda866e8b1abb97fb",
+    "rebuilt_sha256": "71ffa101f399d4b7eb137064d88a8915dc537b9bfb66d21cda866e8b1abb97fb",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/color.fsh",
+    "original_sha256": "1a34f8281ba49edd878a139e7806ad8f8864c2d9566443cb0f42f9c37d0716c0",
+    "rebuilt_sha256": "1a34f8281ba49edd878a139e7806ad8f8864c2d9566443cb0f42f9c37d0716c0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/flowers.fsh",
+    "original_sha256": "f827ae187647e64a870bc4dd54352355857c0601ad5e35d7f7d225bccc3fa038",
+    "rebuilt_sha256": "f827ae187647e64a870bc4dd54352355857c0601ad5e35d7f7d225bccc3fa038",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/fluid.fsh",
+    "original_sha256": "974736483b411b16e24e5165b8fdcb5a2a69b2d4cc02344c186029dfe4891758",
+    "rebuilt_sha256": "974736483b411b16e24e5165b8fdcb5a2a69b2d4cc02344c186029dfe4891758",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/glow.fsh",
+    "original_sha256": "44c1791c14d567788d22f98994e73afb87cb4a2f400d20a1116242bd8cb9370f",
+    "rebuilt_sha256": "44c1791c14d567788d22f98994e73afb87cb4a2f400d20a1116242bd8cb9370f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/gradient.fsh",
+    "original_sha256": "237f1c8df9f2ac787445362fd68a607864f7af6c1a47a1977931f3693f3bb8cc",
+    "rebuilt_sha256": "237f1c8df9f2ac787445362fd68a607864f7af6c1a47a1977931f3693f3bb8cc",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/hand_mask_copy.fsh",
+    "original_sha256": "0ceabf5eacbd65893133402975c44c4dd7545cf4ad9f526ea4b22ff655163f1a",
+    "rebuilt_sha256": "0ceabf5eacbd65893133402975c44c4dd7545cf4ad9f526ea4b22ff655163f1a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/lines.fsh",
+    "original_sha256": "fb6939be4865942474c798465ba5d277786533b0e2c66c95bbdbbbf5ca079656",
+    "rebuilt_sha256": "fb6939be4865942474c798465ba5d277786533b0e2c66c95bbdbbbf5ca079656",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/mask_occupancy.fsh",
+    "original_sha256": "df0ce7c0aa60afa6514c542421ac696cd5ffc119b7c9cc1244bc1a92def2a7f4",
+    "rebuilt_sha256": "df0ce7c0aa60afa6514c542421ac696cd5ffc119b7c9cc1244bc1a92def2a7f4",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/neon.fsh",
+    "original_sha256": "3c70e1f4dfe1d2e1edea42efd6a5f884bfca7db64df731feadfe8b51fe3a2d0b",
+    "rebuilt_sha256": "3c70e1f4dfe1d2e1edea42efd6a5f884bfca7db64df731feadfe8b51fe3a2d0b",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/smooth.fsh",
+    "original_sha256": "07421f4a1bbe01a62f03c94657dca0113c46aa496dabe992673584c7e10f4092",
+    "rebuilt_sha256": "07421f4a1bbe01a62f03c94657dca0113c46aa496dabe992673584c7e10f4092",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/soup.fsh",
+    "original_sha256": "ce6bde83c2cfcb59c8249b9b7346e1a6c60acac2d1447edf52d8416720a1fe9c",
+    "rebuilt_sha256": "ce6bde83c2cfcb59c8249b9b7346e1a6c60acac2d1447edf52d8416720a1fe9c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/texture.fsh",
+    "original_sha256": "07c5846f7241deb55f43e9f96bd99cab7665c3bd37e1a800a189c5e5e9102de2",
+    "rebuilt_sha256": "07c5846f7241deb55f43e9f96bd99cab7665c3bd37e1a800a189c5e5e9102de2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/earthhack/truchet.fsh",
+    "original_sha256": "5c53db29b8215769420ae57eac257a308088b60635210e74c37b00ccc48e322d",
+    "rebuilt_sha256": "5c53db29b8215769420ae57eac257a308088b60635210e74c37b00ccc48e322d",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/aurora.fsh",
+    "original_sha256": "cc722f7b2e6dbade405ae4bab9b866657f11db40091d62ed724ea0da43adbbf2",
+    "rebuilt_sha256": "cc722f7b2e6dbade405ae4bab9b866657f11db40091d62ed724ea0da43adbbf2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/black_hole.fsh",
+    "original_sha256": "0fb20958ae21352ecf2f892753a639f741b2880bfda78c34405bd59da013222f",
+    "rebuilt_sha256": "0fb20958ae21352ecf2f892753a639f741b2880bfda78c34405bd59da013222f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/bloom_blur_h.fsh",
+    "original_sha256": "1f2bd1f41defd14762717b2ad9990fa8ae5a4cb976d28c22673e12974db6ac4e",
+    "rebuilt_sha256": "1f2bd1f41defd14762717b2ad9990fa8ae5a4cb976d28c22673e12974db6ac4e",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/bloom_blur_v.fsh",
+    "original_sha256": "e44c8338062136fe3c8b6ee14a06e3d91f485f57293d624fa47de4251624e1ab",
+    "rebuilt_sha256": "e44c8338062136fe3c8b6ee14a06e3d91f485f57293d624fa47de4251624e1ab",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/cine.fsh",
+    "original_sha256": "b3f188ac7d5edaaa6d22442104719f669d266ed1be483c763c4fb67d1ae5d855",
+    "rebuilt_sha256": "b3f188ac7d5edaaa6d22442104719f669d266ed1be483c763c4fb67d1ae5d855",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/copy.fsh",
+    "original_sha256": "0ceabf5eacbd65893133402975c44c4dd7545cf4ad9f526ea4b22ff655163f1a",
+    "rebuilt_sha256": "0ceabf5eacbd65893133402975c44c4dd7545cf4ad9f526ea4b22ff655163f1a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/dusk_sky.fsh",
+    "original_sha256": "5f0558682d5bdc913e8589237906b8b6e151ceeac46abcf4431a4bc8ac6b6680",
+    "rebuilt_sha256": "5f0558682d5bdc913e8589237906b8b6e151ceeac46abcf4431a4bc8ac6b6680",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/fullscreen.vsh",
+    "original_sha256": "a647074f78a0e8717d63d282c29256e6f9f85110737c1821b6dde8910054c540",
+    "rebuilt_sha256": "a647074f78a0e8717d63d282c29256e6f9f85110737c1821b6dde8910054c540",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/local.fsh",
+    "original_sha256": "d1cd17fb2e82b067cc08f2b07eaff533d0cf4597db2a16ad1623f2a1d143a998",
+    "rebuilt_sha256": "d1cd17fb2e82b067cc08f2b07eaff533d0cf4597db2a16ad1623f2a1d143a998",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/peak_sky/nebula.fsh",
+    "original_sha256": "1f761dc4662deb1f9ac66092e46cfe4e4c10ba99ad5509c612f5112c1822d0ec",
+    "rebuilt_sha256": "1f761dc4662deb1f9ac66092e46cfe4e4c10ba99ad5509c612f5112c1822d0ec",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/background.glsl",
+    "original_sha256": "ee77b64b9e10ab26a0d62e4448964039edb921eeddb42e9e264418529ec0d55a",
+    "rebuilt_sha256": "ee77b64b9e10ab26a0d62e4448964039edb921eeddb42e9e264418529ec0d55a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/bloom-horizontal.frag",
+    "original_sha256": "8ff85ba9c93cf8d9d58ea3a2168e86be1e2e5025960b5be438a44b0303299449",
+    "rebuilt_sha256": "8ff85ba9c93cf8d9d58ea3a2168e86be1e2e5025960b5be438a44b0303299449",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/bloom-layout.glsl",
+    "original_sha256": "2c75a8ddc600442ec37de39fa6d3686df902fb699683a4b2d422ae82c61c6087",
+    "rebuilt_sha256": "2c75a8ddc600442ec37de39fa6d3686df902fb699683a4b2d422ae82c61c6087",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/bloom-sampling.glsl",
+    "original_sha256": "12d0fd31331528377659dec0cad04c3e57a657134583caedc7017f936ed42073",
+    "rebuilt_sha256": "12d0fd31331528377659dec0cad04c3e57a657134583caedc7017f936ed42073",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/bloom-vertical.frag",
+    "original_sha256": "478cbf3c8198a18bf1bde6460a2fa7eef76ccdf936c42a3fc4bf4778bd7ebaed",
+    "rebuilt_sha256": "478cbf3c8198a18bf1bde6460a2fa7eef76ccdf936c42a3fc4bf4778bd7ebaed",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/bloom.frag",
+    "original_sha256": "ea80f0882263f5041185b8837b38294b741ed517f0e34075d74e0d292aa5a33d",
+    "rebuilt_sha256": "ea80f0882263f5041185b8837b38294b741ed517f0e34075d74e0d292aa5a33d",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/blur.frag",
+    "original_sha256": "fd589d86ed203127babaee5bf8325ebe3b01ad86f9387541dbc856605a815fc2",
+    "rebuilt_sha256": "fd589d86ed203127babaee5bf8325ebe3b01ad86f9387541dbc856605a815fc2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/cache-bloom.frag",
+    "original_sha256": "b856b8f61a2016d9525a5fbda419365f1224de21215520e58b9f7bd1794f8eda",
+    "rebuilt_sha256": "b856b8f61a2016d9525a5fbda419365f1224de21215520e58b9f7bd1794f8eda",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/cached.frag",
+    "original_sha256": "f9d14a903535b3182c1595501bde51f320c5c1746f17af74c45323d044c8a7a0",
+    "rebuilt_sha256": "f9d14a903535b3182c1595501bde51f320c5c1746f17af74c45323d044c8a7a0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/compose.frag",
+    "original_sha256": "54e8e9c9cb79b9c06d6cd7c4e76821be63a202e4c4119f807d1298927b1f5817",
+    "rebuilt_sha256": "54e8e9c9cb79b9c06d6cd7c4e76821be63a202e4c4119f807d1298927b1f5817",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/composite.frag",
+    "original_sha256": "25a8695266c9a4220507aa3a8927ad82877c7a33cfcd203a75fa49f7aba2d574",
+    "rebuilt_sha256": "25a8695266c9a4220507aa3a8927ad82877c7a33cfcd203a75fa49f7aba2d574",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/cube-direction.glsl",
+    "original_sha256": "a0a64afc5ec7511f711c412933f21fcf26f3cd92fc075ddf31e25ce5394afa51",
+    "rebuilt_sha256": "a0a64afc5ec7511f711c412933f21fcf26f3cd92fc075ddf31e25ce5394afa51",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/emission.glsl",
+    "original_sha256": "68301672cf4069da634b66349db4fcd0a72cd8cf638ee88e0ee527299a549f62",
+    "rebuilt_sha256": "68301672cf4069da634b66349db4fcd0a72cd8cf638ee88e0ee527299a549f62",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/fullscreen.vert",
+    "original_sha256": "18e9823b2dc294de961a018e970847dabfa19453ae1464d9e784e9953f9a0ef1",
+    "rebuilt_sha256": "18e9823b2dc294de961a018e970847dabfa19453ae1464d9e784e9953f9a0ef1",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/geometry.glsl",
+    "original_sha256": "598e1e182d2ecbadeed053e5053c394741981452809d8f233357e5021774eee4",
+    "rebuilt_sha256": "598e1e182d2ecbadeed053e5053c394741981452809d8f233357e5021774eee4",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/grade.glsl",
+    "original_sha256": "6e2fdf26be973b499e4865c7b440e5b1ac66c0fe18c445b619a8ab6b529555bc",
+    "rebuilt_sha256": "6e2fdf26be973b499e4865c7b440e5b1ac66c0fe18c445b619a8ab6b529555bc",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/integration.glsl",
+    "original_sha256": "086673c0aeec0c4d618031e0e58d870706f59fac349dfa714880075f99dc3bfa",
+    "rebuilt_sha256": "086673c0aeec0c4d618031e0e58d870706f59fac349dfa714880075f99dc3bfa",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/layer-compose.glsl",
+    "original_sha256": "9b1da31b22517e1ba827f15e743f2b41730d5ba1834aa1cb9ea245f49392e05b",
+    "rebuilt_sha256": "9b1da31b22517e1ba827f15e743f2b41730d5ba1834aa1cb9ea245f49392e05b",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/lens-cache.frag",
+    "original_sha256": "92ac1d883d036113b4c5926aa412ea2d8ec8b37036ba73bf55ba8ab90ad32076",
+    "rebuilt_sha256": "92ac1d883d036113b4c5926aa412ea2d8ec8b37036ba73bf55ba8ab90ad32076",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/main.frag",
+    "original_sha256": "d0b4bae9aa7e62e3c1ba00cf4e281279d8bf7983fcaa0bd8151cb61571d7bf25",
+    "rebuilt_sha256": "d0b4bae9aa7e62e3c1ba00cf4e281279d8bf7983fcaa0bd8151cb61571d7bf25",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/noise.glsl",
+    "original_sha256": "6cc162bba67ce087444120b522270806d3b97653e39959a5b35bb356bf35fd1f",
+    "rebuilt_sha256": "6cc162bba67ce087444120b522270806d3b97653e39959a5b35bb356bf35fd1f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/orientation.glsl",
+    "original_sha256": "13091f1564316fb556d3a0d484c9af0d5235b1ac4f54297ba2a41c9234c7b9b8",
+    "rebuilt_sha256": "13091f1564316fb556d3a0d484c9af0d5235b1ac4f54297ba2a41c9234c7b9b8",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/parameters.glsl",
+    "original_sha256": "c3afb43863fd4c22eadad626d240dc3fb2eb8d17902b28749c00ea8750721734",
+    "rebuilt_sha256": "c3afb43863fd4c22eadad626d240dc3fb2eb8d17902b28749c00ea8750721734",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/rain.glsl",
+    "original_sha256": "511493866502855b1fb38d481c28a58af321a6344b16f547ff4bfa76330527a4",
+    "rebuilt_sha256": "511493866502855b1fb38d481c28a58af321a6344b16f547ff4bfa76330527a4",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/reconstruct.frag",
+    "original_sha256": "656a25082ee10fabc511f3849e73c35790cf5b87e96a18df60cd760e93411aa7",
+    "rebuilt_sha256": "656a25082ee10fabc511f3849e73c35790cf5b87e96a18df60cd760e93411aa7",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/resample.glsl",
+    "original_sha256": "638cecd21a869819c08d14e2fc28e4e349e8eac99d06ac1f835c0e3ac2e71ce9",
+    "rebuilt_sha256": "638cecd21a869819c08d14e2fc28e4e349e8eac99d06ac1f835c0e3ac2e71ce9",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/scene.glsl",
+    "original_sha256": "183ba2828417386326506192d58e075a1e0174c682c5b40f87092831348eca13",
+    "rebuilt_sha256": "183ba2828417386326506192d58e075a1e0174c682c5b40f87092831348eca13",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/sparse.frag",
+    "original_sha256": "b90be75743741960dbbd4bf48d448d28c167a456555ef7ed6841e75e342b788d",
+    "rebuilt_sha256": "b90be75743741960dbbd4bf48d448d28c167a456555ef7ed6841e75e342b788d",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/star-cache.frag",
+    "original_sha256": "8ce860ff71d25203b34f100359ee0f4afd13ac5bb9863314ef9106e06ab363a2",
+    "rebuilt_sha256": "8ce860ff71d25203b34f100359ee0f4afd13ac5bb9863314ef9106e06ab363a2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/star-filter.glsl",
+    "original_sha256": "beb381be919a543656f3e5a0b6f448b3f21a1af5fae40ccd480fe020a6f0eba8",
+    "rebuilt_sha256": "beb381be919a543656f3e5a0b6f448b3f21a1af5fae40ccd480fe020a6f0eba8",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/trace.glsl",
+    "original_sha256": "0006f7562fa2f530542cc7b908d3766c1b86d0aa8d7f9b17b9419441e24f7750",
+    "rebuilt_sha256": "0006f7562fa2f530542cc7b908d3766c1b86d0aa8d7f9b17b9419441e24f7750",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/blackhole/visibility.glsl",
+    "original_sha256": "9684f12373e373f38e9957d06c0d2040025570a398a1fbb4a7cd812f49cff35d",
+    "rebuilt_sha256": "9684f12373e373f38e9957d06c0d2040025570a398a1fbb4a7cd812f49cff35d",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/sky/star.vert",
+    "original_sha256": "b3b5a8abedc4492fb8e6bb4f83c21c085bb3675d98e55faed8ee403713d0b11a",
+    "rebuilt_sha256": "b3b5a8abedc4492fb8e6bb4f83c21c085bb3675d98e55faed8ee403713d0b11a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/bloom_composite.frag",
+    "original_sha256": "45a0d6938bc3e957727f518a0e6c7290710204a51396a5497758a2a56f0d6211",
+    "rebuilt_sha256": "45a0d6938bc3e957727f518a0e6c7290710204a51396a5497758a2a56f0d6211",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/bloom_mask.frag",
+    "original_sha256": "be707d41f6fbfdc5e9138b18a4bc168e83ab8d5152ae171499dcad67c35bfb97",
+    "rebuilt_sha256": "be707d41f6fbfdc5e9138b18a4bc168e83ab8d5152ae171499dcad67c35bfb97",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/earthhack_loading.frag",
+    "original_sha256": "d6d5220ca31b859a9b7d2f84d6907462a493bcaa026d1a3183cb73fec5182aa5",
+    "rebuilt_sha256": "d6d5220ca31b859a9b7d2f84d6907462a493bcaa026d1a3183cb73fec5182aa5",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/earthhack_menu.frag",
+    "original_sha256": "c0c63b9bb35001f6e832470965d0964c8ba8f3bc0000c7580e6916bfaad7f1c7",
+    "rebuilt_sha256": "c0c63b9bb35001f6e832470965d0964c8ba8f3bc0000c7580e6916bfaad7f1c7",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/earthhack_menu.vert",
+    "original_sha256": "0372d2058c143f45b05a8b77b12cd4b11b94ab077c1e6fc9cdf59ed939c18a2c",
+    "rebuilt_sha256": "0372d2058c143f45b05a8b77b12cd4b11b94ab077c1e6fc9cdf59ed939c18a2c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/earthhack_menu_button.frag",
+    "original_sha256": "481b71eb38be31d9efe577c0b5e787570f58fe4d8bf96e75f196b71296e6cedf",
+    "rebuilt_sha256": "481b71eb38be31d9efe577c0b5e787570f58fe4d8bf96e75f196b71296e6cedf",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/kawase_blur.frag",
+    "original_sha256": "6aacd6e2689902415365a4487fd879904beb8aa2fbcb52455b8ef7490edcd66e",
+    "rebuilt_sha256": "6aacd6e2689902415365a4487fd879904beb8aa2fbcb52455b8ef7490edcd66e",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/motion_blur.frag",
+    "original_sha256": "68a7a8f2ecdbdfc5251bc86f6448df7a53a6b1d8f3a10fed4214531a16a2adcf",
+    "rebuilt_sha256": "68a7a8f2ecdbdfc5251bc86f6448df7a53a6b1d8f3a10fed4214531a16a2adcf",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/passthrough.frag",
+    "original_sha256": "d9523d80bba34ba7df1d782344ded8b164ef7f7d80b496e035a645d539d302ae",
+    "rebuilt_sha256": "d9523d80bba34ba7df1d782344ded8b164ef7f7d80b496e035a645d539d302ae",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/passthrough.vert",
+    "original_sha256": "a8f0467b68bfa8f4d671a0520084f65d34fe0558adbe5c428450c74b00da26d0",
+    "rebuilt_sha256": "a8f0467b68bfa8f4d671a0520084f65d34fe0558adbe5c428450c74b00da26d0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/rounded_panel.frag",
+    "original_sha256": "e01bcd958bae83f10eaa4a4baea6e92ad0a90bf6634fc559756cd8fd309fcc7f",
+    "rebuilt_sha256": "e01bcd958bae83f10eaa4a4baea6e92ad0a90bf6634fc559756cd8fd309fcc7f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/rounded_panel_corners.frag",
+    "original_sha256": "b86767d40e8feafbda9b3a192cde56d80fb1e4bf0ef902467584f3680ed85a3a",
+    "rebuilt_sha256": "b86767d40e8feafbda9b3a192cde56d80fb1e4bf0ef902467584f3680ed85a3a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/rounded_rect.frag",
+    "original_sha256": "bec658e0f0c396ea22faf263e38da676d3f7c00d03fa3e0248793a73c940f79c",
+    "rebuilt_sha256": "bec658e0f0c396ea22faf263e38da676d3f7c00d03fa3e0248793a73c940f79c",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/rounded_rect_corners.frag",
+    "original_sha256": "dbb3e25b4f8e83ab4f2f56164752ddb4b70614382be2dd6db1846ace25fe9757",
+    "rebuilt_sha256": "dbb3e25b4f8e83ab4f2f56164752ddb4b70614382be2dd6db1846ace25fe9757",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/rounded_texture.frag",
+    "original_sha256": "3e62236e7b1d680ba1fbc77fb8243fdbe52d425a6795a738d4b30d7a2fb27d11",
+    "rebuilt_sha256": "3e62236e7b1d680ba1fbc77fb8243fdbe52d425a6795a738d4b30d7a2fb27d11",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/shaders/strinova/screen_passthrough.frag",
+    "original_sha256": "d9523d80bba34ba7df1d782344ded8b164ef7f7d80b496e035a645d539d302ae",
+    "rebuilt_sha256": "d9523d80bba34ba7df1d782344ded8b164ef7f7d80b496e035a645d539d302ae",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds/armorwarn.ogg",
+    "original_sha256": "be4d9a24522484ac2d865007c3dca464a396687087503e875d3a872794cb76b8",
+    "rebuilt_sha256": "be4d9a24522484ac2d865007c3dca464a396687087503e875d3a872794cb76b8",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds/execute_final_strike.ogg",
+    "original_sha256": "61d40c241c5df7722249983938109564a8470245116fe34d23d2a35324d3a4f1",
+    "rebuilt_sha256": "61d40c241c5df7722249983938109564a8470245116fe34d23d2a35324d3a4f1",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds/hexagram_strike.ogg",
+    "original_sha256": "09e36369f2556e6a234ce78ec797447518ef7671f8224fc64747a7fa66ea229a",
+    "rebuilt_sha256": "09e36369f2556e6a234ce78ec797447518ef7671f8224fc64747a7fa66ea229a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds/hexagram_strike_heavy.ogg",
+    "original_sha256": "e09f222b70d53f2967514d076e2ae50c21526ac640fe4919965f964af043da1a",
+    "rebuilt_sha256": "e09f222b70d53f2967514d076e2ae50c21526ac640fe4919965f964af043da1a",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds/totem_slash.ogg",
+    "original_sha256": "81b2c09274e4c4b6692b05cc1c02b120682e01c0921e81faa50b36719ddd1249",
+    "rebuilt_sha256": "81b2c09274e4c4b6692b05cc1c02b120682e01c0921e81faa50b36719ddd1249",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/sounds.json",
+    "original_sha256": "a989e1bae5b16fe97767e7be045f46655dba80ab67ff347a57fdbbc01fba4947",
+    "rebuilt_sha256": "a989e1bae5b16fe97767e7be045f46655dba80ab67ff347a57fdbbc01fba4947",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/hoshino/layer0.png",
+    "original_sha256": "39aae77bd5ad32e1261fba868cd40a8249df4b706d05ceb1d682c916b7f600dd",
+    "rebuilt_sha256": "39aae77bd5ad32e1261fba868cd40a8249df4b706d05ceb1d682c916b7f600dd",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/hoshino/layer1.png",
+    "original_sha256": "b1db83bcbc4912342dae6e76c906e03b30af4d87b158578dd84b82852dcf54f0",
+    "rebuilt_sha256": "b1db83bcbc4912342dae6e76c906e03b30af4d87b158578dd84b82852dcf54f0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/hoshino/layer2.png",
+    "original_sha256": "1619a0baa1086655f1df569e4a1d7bc79c63561880e9e797c3cc22270965cd7f",
+    "rebuilt_sha256": "1619a0baa1086655f1df569e4a1d7bc79c63561880e9e797c3cc22270965cd7f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/logo.png",
+    "original_sha256": "cba09e101019da02292eb1595aed5a66329b747c5261fb1965bbbecd86f51005",
+    "rebuilt_sha256": "cba09e101019da02292eb1595aed5a66329b747c5261fb1965bbbecd86f51005",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/serika/layer0.png",
+    "original_sha256": "09a9b1b4b92be6494d53825a8dae9dedebef04ce543328001b732814b903f020",
+    "rebuilt_sha256": "09a9b1b4b92be6494d53825a8dae9dedebef04ce543328001b732814b903f020",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/serika/layer1.png",
+    "original_sha256": "589355d539d14caead68d196fc0b36123c6a5e64c481605fdcc89cd83cdc65c2",
+    "rebuilt_sha256": "589355d539d14caead68d196fc0b36123c6a5e64c481605fdcc89cd83cdc65c2",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/shiroko/layer0.png",
+    "original_sha256": "94f20171ad2babd03bfcd8da79aa93eda8a9323ddb6da5e3d8a0c12d21add3c0",
+    "rebuilt_sha256": "94f20171ad2babd03bfcd8da79aa93eda8a9323ddb6da5e3d8a0c12d21add3c0",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/halo/shiroko/layer1.png",
+    "original_sha256": "fa933a4472953b60b53d111d910875fffb47335d99193bd70bddf590a2b37e69",
+    "rebuilt_sha256": "fa933a4472953b60b53d111d910875fffb47335d99193bd70bddf590a2b37e69",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/healthwarn/warning.png",
+    "original_sha256": "6bc9ea0a9b81e69b9378dee1b140e363b70576ae560bba890fd592776dac2faa",
+    "rebuilt_sha256": "6bc9ea0a9b81e69b9378dee1b140e363b70576ae560bba890fd592776dac2faa",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/ho/hoprc.jpg",
+    "original_sha256": "2676196b24c14dfd16ee01095122b256e1dac431f3888ad27d3486154f748b33",
+    "rebuilt_sha256": "2676196b24c14dfd16ee01095122b256e1dac431f3888ad27d3486154f748b33",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/hud/elements/capture.png",
+    "original_sha256": "dd8c8efccb7e3f1a2d58327bf2202742f3fc08ac7ae9ff37b736f24c76c0a757",
+    "rebuilt_sha256": "dd8c8efccb7e3f1a2d58327bf2202742f3fc08ac7ae9ff37b736f24c76c0a757",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/mob_effect/hoprc.png",
+    "original_sha256": "75eed3ad77268add3abbc1422b26ce4699c61dfacc64b1a467450fcfd336742f",
+    "rebuilt_sha256": "75eed3ad77268add3abbc1422b26ce4699c61dfacc64b1a467450fcfd336742f",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/circle.png",
+    "original_sha256": "019b1ff43174bb6fc68a90612dc74d52d8464deb133c911ed3b1f1b13b78efd9",
+    "rebuilt_sha256": "019b1ff43174bb6fc68a90612dc74d52d8464deb133c911ed3b1f1b13b78efd9",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/dollar.png",
+    "original_sha256": "c1eee10595fe01f97493a59918e72593bf3c6155b54305f103eb7257e2d5b505",
+    "rebuilt_sha256": "c1eee10595fe01f97493a59918e72593bf3c6155b54305f103eb7257e2d5b505",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/end_crystal2.png",
+    "original_sha256": "9b3114100c35935c8f8420b19b9634d94e433f9895c9f37db87699e8ccf12724",
+    "rebuilt_sha256": "9b3114100c35935c8f8420b19b9634d94e433f9895c9f37db87699e8ccf12724",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/firefly.png",
+    "original_sha256": "792ddffbca5b90b9bfa33aff541eeab7365b308c608ab47df8e73547294b3fec",
+    "rebuilt_sha256": "792ddffbca5b90b9bfa33aff541eeab7365b308c608ab47df8e73547294b3fec",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/heart.png",
+    "original_sha256": "e5a9e105df46e5c26a4b488e31e83c4bcf9b8f2d28654f72417b4a604b3924cb",
+    "rebuilt_sha256": "e5a9e105df46e5c26a4b488e31e83c4bcf9b8f2d28654f72417b4a604b3924cb",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/hitbubble.png",
+    "original_sha256": "19d26dcc6dd91911136228101a45bc94d9c8a68df27c1839ba16b286944c1daa",
+    "rebuilt_sha256": "19d26dcc6dd91911136228101a45bc94d9c8a68df27c1839ba16b286944c1daa",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/snowflake.png",
+    "original_sha256": "3ccc975d76d4738f6bf6ff5ca9e7e62ca7ac6c880f53683e458724596457f587",
+    "rebuilt_sha256": "3ccc975d76d4738f6bf6ff5ca9e7e62ca7ac6c880f53683e458724596457f587",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/particles/star.png",
+    "original_sha256": "ca6a3a40aee9145d5b4326f171efc0599140ffd43d2ef28bfe5cc12fd4612598",
+    "rebuilt_sha256": "ca6a3a40aee9145d5b4326f171efc0599140ffd43d2ef28bfe5cc12fd4612598",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/shader.png",
+    "original_sha256": "5ea29f75915d728304990d01ee6c2df0eef64f6a55afd7ee72ba5440183cad78",
+    "rebuilt_sha256": "5ea29f75915d728304990d01ee6c2df0eef64f6a55afd7ee72ba5440183cad78",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/sky/peak/SOURCE.txt",
+    "original_sha256": "f5e910e738bc15fea08d62d261170382c4658eecaa1d1a1751070a1efd4eb7f7",
+    "rebuilt_sha256": "f5e910e738bc15fea08d62d261170382c4658eecaa1d1a1751070a1efd4eb7f7",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/sky/peak/nebula_sn3636.jpg",
+    "original_sha256": "2b5de00c4774c6dec3a1464e34228c373d2045df51d08695961fcc956afd7701",
+    "rebuilt_sha256": "2b5de00c4774c6dec3a1464e34228c373d2045df51d08695961fcc956afd7701",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/textures/title.png",
+    "original_sha256": "224bd85fede18cdce30b1f3bbd8e2bbf5ec2bdb58e39ae01d84e1d8960a24e34",
+    "rebuilt_sha256": "224bd85fede18cdce30b1f3bbd8e2bbf5ec2bdb58e39ae01d84e1d8960a24e34",
+    "changed": false
+  },
+  {
+    "path": "assets/lalahack/win/TsfImeFix.dll",
+    "original_sha256": "d47d0acd9d9a0ea8f9df21b75c803b0ac3477d1bd4886229ad595571e9373143",
+    "rebuilt_sha256": "d47d0acd9d9a0ea8f9df21b75c803b0ac3477d1bd4886229ad595571e9373143",
+    "changed": false
+  },
+  {
+    "path": "fabric.mod.json",
+    "original_sha256": "9e50c214c2ceff3493be41ddcb38261844ddf4fe93f69408adb296ce2c7afa72",
+    "rebuilt_sha256": "9e50c214c2ceff3493be41ddcb38261844ddf4fe93f69408adb296ce2c7afa72",
+    "changed": false
+  },
+  {
+    "path": "lalahack.accesswidener",
+    "original_sha256": "381dea6035669b12f604686194b66676cadab1327b2a9e008c27234a3b030955",
+    "rebuilt_sha256": "1c650f22cbca79fa3e6bbae2c3f02bbe79a118932485e8bcf050afd32a05b868",
+    "changed": true
+  },
+  {
+    "path": "lalahack.mixins.json",
+    "original_sha256": "b33adfd0fb3d1a37c10ce84fb5ba6950509ad8bf030c9bda42f8106c9ce480a5",
+    "rebuilt_sha256": "b33adfd0fb3d1a37c10ce84fb5ba6950509ad8bf030c9bda42f8106c9ce480a5",
+    "changed": false
+  }
+]

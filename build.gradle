@@ -1,0 +1,59 @@
+plugins {
+    id 'fabric-loom' version '1.14.10'
+    id 'maven-publish'
+}
+version = '1.0.4-rebuild'
+group = 'me.alpha432'
+base { archivesName = 'JiJihack' }
+repositories { mavenCentral() }
+loom {
+    accessWidenerPath = file('src/main/resources/lalahack.accesswidener')
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    // Identity named namespace preserves the decompiled intermediary symbols.
+    mappings files('mappings/intermediary-named.jar')
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    implementation fileTree(dir: 'src/main/resources/META-INF/jars', include: ['*.jar'])
+}
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '2000', '-Xdiags:verbose']
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('dumpCompileClasspath') {
+    doLast {
+        def output = file('build/compile-classpath.txt')
+        output.parentFile.mkdirs()
+        output.text = sourceSets.main.compileClasspath.asPath
+    }
+}
+
+// Tests use a plain Java entry point (no JUnit engine or game bootstrap).
+tasks.named('test', Test) { failOnNoDiscoveredTests = false }
+tasks.register('rebuildSelfTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'rebuild.RebuildSelfTest'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs '-Xverify:all', '-Xmx256m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true'
+}
+tasks.register('verifyBytecode', JavaExec) {
+    dependsOn testClasses, remapJar
+    classpath = sourceSets.test.output
+    mainClass = 'rebuild.VerifyBytecode'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs '-Xverify:all', '-Xmx512m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true'
+    doFirst { args tasks.named('remapJar').get().archiveFile.get().asFile.absolutePath, sourceSets.main.compileClasspath.asPath }
+}
+tasks.named('check') { dependsOn rebuildSelfTest, verifyBytecode }

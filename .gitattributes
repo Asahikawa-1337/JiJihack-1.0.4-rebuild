@@ -1,0 +1,38 @@
+* text=auto
+
+# 脚本换行符
+gradlew        text eol=lf
+gradlew.bat    text eol=crlf
+*.sh           text eol=lf
+
+# 源码与文本
+*.java         text eol=lf
+*.gradle       text eol=lf
+*.properties   text eol=lf
+*.md           text eol=lf
+*.json         text eol=lf
+*.tiny         text eol=lf
+*.patch        text eol=lf
+*.accesswidener text eol=lf
+*.fsh          text eol=lf
+*.vsh          text eol=lf
+*.glsl         text eol=lf
+*.frag         text eol=lf
+*.vert         text eol=lf
+
+# 二进制：禁止换行符转换与文本 diff
+*.jar          binary
+*.dll          binary
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.ttf          binary
+*.otf          binary
+*.ogg          binary
+*.zip          binary
+*.7z           binary
+
+# GitHub 语言统计：不把资源当源码
+src/main/resources/** linguist-vendored
+docs/**               linguist-documentation
+mappings/**           linguist-vendored

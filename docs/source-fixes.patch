@@ -1,0 +1,2566 @@
+--- a/src/main/java/bichi/event/system/EventBus.java
++++ b/src/main/java/bichi/event/system/EventBus.java
+@@ -27,7 +27,7 @@
+     }
+ 
+     public boolean post(Event event) {
+-        List list = this.listeners.get(event.getClass());
++        List<Listener> list = this.listeners.get(event.getClass());
+         if (list == null) {
+             return false;
+         }
+--- a/src/main/java/bichi/event/system/Listener.java
++++ b/src/main/java/bichi/event/system/Listener.java
+@@ -33,7 +33,7 @@
+             MethodHandles.Lookup lookup = MethodHandles.privateLookupIn(host.getClass(), MethodHandles.lookup());
+             CallSite site = LambdaMetafactory.metafactory(lookup, "accept", MethodType.methodType(Consumer.class, host.getClass()), MethodType.methodType(Void.TYPE, Object.class), lookup.unreflect(method), MethodType.methodType(Void.TYPE, method.getParameterTypes()[0]));
+             MethodHandle target = site.getTarget();
+-            return target.invoke(host);
++            return (Consumer<Object>) target.invoke(host);
+         }
+         catch (Throwable e) {
+             throw new RuntimeException("Failed to build lambda from %s method".formatted(method.getName()), e);
+--- a/src/main/java/bichi/handler/RenderHandler.java
++++ b/src/main/java/bichi/handler/RenderHandler.java
+@@ -80,7 +80,7 @@
+         if (!"WITHERED".equals(original.name())) {
+             return originalType;
+         }
+-        E[] constants = original.getDeclaringClass().getEnumConstants();
++        Object[] constants = original.getDeclaringClass().getEnumConstants();
+         if (constants == null) {
+             return originalType;
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/commands/ModuleCommand.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/ModuleCommand.java
+@@ -20,7 +20,6 @@
+ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+ import com.mojang.brigadier.context.CommandContext;
+ import java.awt.Color;
+-import java.lang.runtime.SwitchBootstraps;
+ import java.util.Objects;
+ import me.alpha432.oyvey.OyVey;
+ import me.alpha432.oyvey.features.commands.Command;
+@@ -53,30 +52,30 @@
+     @Override
+     public void createArgumentBuilder(LiteralArgumentBuilder<CommandManager> builder) {
+         this.registerDefault(builder);
+-        for (Setting<Boolean> setting : this.module.getSettings()) {
++        for (Setting<?> setting : this.module.getSettings()) {
+             Class<?> type = setting.getDefaultValue().getClass();
+             if (Boolean.class.isAssignableFrom(type)) {
+-                this.registerBooleanArgument(builder, setting);
++                this.registerBooleanArgument(builder, (Setting<Boolean>)(Setting<?>)setting);
+                 continue;
+             }
+             if (Bind.class.isAssignableFrom(type)) {
+-                this.registerBindArgument(builder, setting);
++                this.registerBindArgument(builder, (Setting<Bind>)(Setting<?>)setting);
+                 continue;
+             }
+             if (Number.class.isAssignableFrom(type)) {
+-                this.registerNumberArgument(builder, setting);
++                this.registerNumberArgument(builder, (Setting<Number>)(Setting<?>)setting);
+                 continue;
+             }
+             if (Enum.class.isAssignableFrom(type)) {
+-                this.registerEnumArgument(builder, setting);
++                this.registerEnumArgument(builder, (Setting<Enum<?>>)(Setting<?>)setting);
+                 continue;
+             }
+             if (String.class.isAssignableFrom(type)) {
+-                this.registerStringArgument(builder, setting);
++                this.registerStringArgument(builder, (Setting<String>)(Setting<?>)setting);
+                 continue;
+             }
+             if (!Color.class.isAssignableFrom(type)) continue;
+-            this.registerColorArgument(builder, setting);
++            this.registerColorArgument(builder, (Setting<Color>)(Setting<?>)setting);
+         }
+     }
+ 
+@@ -112,7 +111,7 @@
+     }
+ 
+     private void registerEnumArgument(LiteralArgumentBuilder<CommandManager> builder, Setting<Enum<?>> setting) {
+-        Class<?> type = setting.getDefaultValue().getClass();
++        Class type = setting.getDefaultValue().getClass();
+         builder.then(ModuleCommand.literal(setting.getName().toLowerCase()).then(ModuleCommand.argument("value", EnumArgumentType._enum(type)).executes(ctx -> {
+             setting.setValue((Enum<?>)EnumArgumentType.getEnum(ctx, "value"));
+             return this.settingChangeReturn(setting);
+@@ -120,8 +119,8 @@
+     }
+ 
+     private <T extends Number> void registerNumberArgument(LiteralArgumentBuilder<CommandManager> builder, Setting<T> setting) {
+-        Class<?> type = ((Number)setting.getDefaultValue()).getClass();
+-        builder.then(ModuleCommand.literal(setting.getName().toLowerCase()).then(ModuleCommand.argument("value", NumberArgumentType.number(type, NumberArgumentType.minMax((Number)setting.getMin(), (Number)setting.getMax()))).executes(ctx -> {
++        Class<T> type = (Class<T>)setting.getDefaultValue().getClass();
++        builder.then(ModuleCommand.literal(setting.getName().toLowerCase()).then(ModuleCommand.argument("value", NumberArgumentType.number(type, NumberArgumentType.minMax(setting.getMin(), setting.getMax()))).executes(ctx -> {
+             setting.setValue(NumberArgumentType.get(type, ctx, "value"));
+             return this.settingChangeReturn(setting);
+         })));
+@@ -150,27 +149,12 @@
+     }
+ 
+     private static class_2583 styledValue(Setting<?> setting, class_2583 style) {
+-        Object obj = setting.getValue();
+-        Objects.requireNonNull(obj);
+-        Object obj2 = obj;
+-        int n = 0;
+-        return switch (SwitchBootstraps.typeSwitch("typeSwitch", new Object[]{Boolean.class, Color.class, Enum.class}, obj2, n)) {
+-            case 0 -> {
+-                Boolean value = (Boolean)obj2;
+-                yield style.method_10977(value != false ? class_124.field_1060 : class_124.field_1061);
+-            }
+-            case 1 -> {
+-                Color value = (Color)obj2;
+-                yield style.method_36139(value.getRGB());
+-            }
+-            case 2 -> {
+-                Enum ignored = (Enum)obj2;
+-                yield style.method_10977(class_124.field_1054);
+-            }
+-            default -> style.method_10977(class_124.field_1068);
+-        };
++        Object value = Objects.requireNonNull(setting.getValue());
++        if (value instanceof Boolean b) return style.method_10977(b ? class_124.field_1060 : class_124.field_1061);
++        if (value instanceof Color c) return style.method_36139(c.getRGB());
++        if (value instanceof Enum<?>) return style.method_10977(class_124.field_1054);
++        return style.method_10977(class_124.field_1068);
+     }
+-
+     @Override
+     public boolean isShown() {
+         return false;
+--- a/src/main/java/me/alpha432/oyvey/features/commands/argument/EnumArgumentType.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/argument/EnumArgumentType.java
+@@ -32,7 +32,7 @@
+ 
+     public EnumArgumentType(Class<T> clazz, T defaultValue) {
+         this.defaultValue = defaultValue;
+-        Class<T> enumClass = clazz;
++        Class<?> enumClass = clazz;
+         while (!enumClass.isEnum() && enumClass.getSuperclass() != null) {
+             enumClass = enumClass.getSuperclass();
+         }
+@@ -41,7 +41,7 @@
+             return;
+         }
+         for (Enum constant : constants) {
+-            this.enumNameMap.put(constant.toString(), constant);
++            this.enumNameMap.put(constant.toString(), (T)constant);
+         }
+     }
+ 
+--- a/src/main/java/me/alpha432/oyvey/features/commands/argument/GreedyArgumentType.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/argument/GreedyArgumentType.java
+@@ -26,7 +26,7 @@
+         String input = reader.getRemaining();
+         reader.setCursor(reader.getTotalLength());
+         String[] split = input.split(" ");
+-        Object[] values = (Object[])Array.newInstance(this.type, split.length);
++        T[] values = (T[])Array.newInstance(this.type, split.length);
+         for (int i = 0; i < split.length; ++i) {
+             values[i] = this.parent.parse(new StringReader(split[i]));
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/commands/argument/NumberArgumentType.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/argument/NumberArgumentType.java
+@@ -32,7 +32,7 @@
+             value = Long.valueOf(input);
+         }
+         if (this.constraint != null) {
+-            this.constraint.validate(reader, (Integer)value);
++            this.constraint.validate(reader, (T)value);
+         }
+         if (value == null) {
+             throw CommandExceptions.invalidArgument("Could not parse \"%s\"", input).createWithContext((ImmutableStringReader)reader);
+--- a/src/main/java/me/alpha432/oyvey/features/commands/impl/DrawnCommand.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/impl/DrawnCommand.java
+@@ -22,8 +22,8 @@
+     @Override
+     public void createArgumentBuilder(LiteralArgumentBuilder<CommandManager> builder) {
+         builder.then(DrawnCommand.argument("module", ModuleArgumentType.module()).executes(ctx -> {
+-            Module module;
+-            module.setDrawn(!(module = ModuleArgumentType.getModule(ctx, "module")).isDrawn());
++            Module module = ModuleArgumentType.getModule(ctx, "module");
++            module.setDrawn(!module.isDrawn());
+             boolean drawn = module.isDrawn();
+             return this.success("{gray} %s {reset} is now %s %s", module.getDisplayName(), drawn ? "{green}" : "{red}", drawn ? "drawn" : "hidden");
+         }));
+--- a/src/main/java/me/alpha432/oyvey/features/commands/impl/HelpCommand.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/impl/HelpCommand.java
+@@ -54,11 +54,11 @@
+         Command command = CommandArgumentType.getCommand(ctx, "command_name");
+         class_5250 text = class_2561.method_43473();
+         text.method_10852((class_2561)ChatUtil.withPrefix("Usages for %s:\n", command.getName()));
+-        ParseResults results = ((CommandManager)ctx.getSource()).getDispatcher().parse(command.getName(), (Object)((CommandManager)ctx.getSource()));
++        ParseResults results = ((CommandManager)ctx.getSource()).getDispatcher().parse(command.getName(), (CommandManager)ctx.getSource());
+         if (results.getContext().getNodes().isEmpty()) {
+             text.method_10852((class_2561)ChatUtil.withPrefix("No usages available"));
+         } else {
+-            Map smartUsages = ((CommandManager)ctx.getSource()).getDispatcher().getSmartUsage(((ParsedCommandNode)Iterables.getLast((Iterable)results.getContext().getNodes())).getNode(), (Object)((CommandManager)ctx.getSource()));
++            Map<?, String> smartUsages = ((CommandManager)ctx.getSource()).getDispatcher().getSmartUsage(((ParsedCommandNode)Iterables.getLast((Iterable)results.getContext().getNodes())).getNode(), (CommandManager)ctx.getSource());
+             ArrayList<class_5250> usages = new ArrayList<class_5250>();
+             for (String usage : smartUsages.values()) {
+                 usages.add(TextUtil.text("   {gray}.%s %s", command.getName(), usage));
+--- a/src/main/java/me/alpha432/oyvey/features/commands/impl/KitCommand.java
++++ b/src/main/java/me/alpha432/oyvey/features/commands/impl/KitCommand.java
+@@ -61,7 +61,7 @@
+             Files.createDirectories(AutoRegearModule.getKitsDirectory(), new FileAttribute[0]);
+             try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8, new OpenOption[0]);){
+                 for (int slot = 0; slot < 40; ++slot) {
+-                    writer.write(slot + ":" + String.valueOf(class_7923.field_41178.method_10221((Object)KitCommand.mc.field_1724.method_31548().method_5438(slot).method_7909())));
++                    writer.write(slot + ":" + String.valueOf(class_7923.field_41178.method_10221(KitCommand.mc.field_1724.method_31548().method_5438(slot).method_7909())));
+                     writer.newLine();
+                 }
+             }
+@@ -86,36 +86,13 @@
+     }
+ 
+     private static List<String> listNames() {
+-        List<String> list;
+-        block9: {
+-            Path directory = AutoRegearModule.getKitsDirectory();
+-            if (!Files.isDirectory(directory, new LinkOption[0])) {
+-                return List.of();
+-            }
+-            Stream<Path> files = Files.list(directory);
+-            try {
+-                list = files.filter(path -> Files.isRegularFile(path, new LinkOption[0]) && path.getFileName().toString().endsWith(".kit")).map(path -> path.getFileName().toString().replaceFirst("\\.kit$", "")).sorted().toList();
+-                if (files == null) break block9;
+-            }
+-            catch (Throwable throwable) {
+-                try {
+-                    if (files != null) {
+-                        try {
+-                            files.close();
+-                        }
+-                        catch (Throwable throwable2) {
+-                            throwable.addSuppressed(throwable2);
+-                        }
+-                    }
+-                    throw throwable;
+-                }
+-                catch (Exception exception) {
+-                    return List.of();
+-                }
+-            }
+-            files.close();
++        Path directory = AutoRegearModule.getKitsDirectory();
++        if (!Files.isDirectory(directory)) return List.of();
++        try (Stream<Path> files = Files.list(directory)) {
++            return files.filter(path -> Files.isRegularFile(path) && path.getFileName().toString().endsWith(".kit"))
++                    .map(path -> path.getFileName().toString().replaceFirst("\\.kit$", "")).sorted().toList();
++        } catch (Exception exception) {
++            return List.of();
+         }
+-        return list;
+     }
+ }
+-
+--- a/src/main/java/me/alpha432/oyvey/features/gui/items/buttons/ModuleButton.java
++++ b/src/main/java/me/alpha432/oyvey/features/gui/items/buttons/ModuleButton.java
+@@ -9,6 +9,7 @@
+  *  net.minecraft.class_6880
+  */
+ package me.alpha432.oyvey.features.gui.items.buttons;
++import java.awt.Color;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -53,30 +54,30 @@
+     public void initSettings() {
+         ArrayList<Item> newItems = new ArrayList<Item>();
+         if (!this.module.getSettings().isEmpty()) {
+-            for (Setting<Boolean> setting : this.orderedSettings()) {
++            for (Setting<?> setting : this.orderedSettings()) {
+                 if (setting.getValue() instanceof Boolean && !setting.getName().equals("Enabled")) {
+-                    newItems.add(new BooleanButton(setting));
++                    newItems.add(new BooleanButton((Setting<Boolean>)(Setting<?>)setting));
+                 }
+                 if (setting.getValue() instanceof Bind && !setting.getName().equalsIgnoreCase("Keybind") && !this.module.getName().equalsIgnoreCase("Hud")) {
+-                    newItems.add(new BindButton(setting));
++                    newItems.add(new BindButton((Setting<Bind>)(Setting<?>)setting));
+                 }
+                 if (setting == this.module.bindMode) continue;
+                 if ((setting.getValue() instanceof String || setting.getValue() instanceof Character) && !setting.getName().equalsIgnoreCase("displayName")) {
+-                    newItems.add(new StringButton(setting));
++                    newItems.add(new StringButton((Setting<String>)(Setting<?>)setting));
+                 }
+                 if (setting.isColorSetting()) {
+-                    newItems.add(new ColorButton(setting));
++                    newItems.add(new ColorButton((Setting<Color>)(Setting<?>)setting));
+                     continue;
+                 }
+                 if (setting.isNumberSetting() && setting.hasRestriction()) {
+-                    newItems.add(new Slider(setting));
++                    newItems.add(new Slider((Setting<Number>)(Setting<?>)setting));
+                     continue;
+                 }
+                 if (!setting.isEnumSetting()) continue;
+-                newItems.add(new EnumButton(setting));
++                newItems.add(new EnumButton((Setting<Enum<?>>)(Setting<?>)setting));
+             }
+         }
+-        newItems.add(new BindButton(this.module.getSettingByName("Keybind")));
++        newItems.add(new BindButton((Setting<Bind>)(Setting<?>)this.module.getSettingByName("Keybind")));
+         this.items = newItems;
+     }
+ 
+--- a/src/main/java/me/alpha432/oyvey/features/gui/music/MusicPlayerScreen.java
++++ b/src/main/java/me/alpha432/oyvey/features/gui/music/MusicPlayerScreen.java
+@@ -341,8 +341,8 @@
+ 
+     private void playerSurfaces(class_332 graphics, int mouseX, int mouseY) {
+         boolean hover;
+-        float centreY;
+-        float centreX;
++        float centreY = this.transportCentreY();
++        float centreX = this.transportCentreX();
+         int top = this.playerTop();
+         float trackX = this.seekX();
+         float trackW = this.seekW();
+@@ -391,7 +391,7 @@
+     }
+ 
+     private void topBarContent(class_332 graphics, int mouseX, int mouseY) {
+-        String note;
++        
+         int x = this.fieldX();
+         int y = this.fieldY();
+         int fieldW = this.fieldW();
+@@ -408,7 +408,7 @@
+                 RenderUtil.rect(graphics, (float)caretX, (float)(y + 7), (float)(caretX + 1), (float)(y + 26 - 7), -8622864);
+             }
+         }
+-        String string = this.loading ? (this.tab == Tab.EXPLORE ? "\u641c\u7d22\u4e2d\u2026" : "\u52a0\u8f7d\u4e2d\u2026") : (note = this.status);
++        String note = this.loading ? (this.tab == Tab.EXPLORE ? "\u641c\u7d22\u4e2d\u2026" : "\u52a0\u8f7d\u4e2d\u2026") : this.status;
+         if (!note.isEmpty()) {
+             int noteX = x + fieldW + 10;
+             int noteW = this.lyricsToggleX() - 8 - noteX;
+@@ -614,7 +614,7 @@
+     }
+ 
+     private boolean playerClick(double mouseX, double mouseY) {
+-        float centreY;
++        float centreY = this.transportCentreY();
+         int top = this.playerTop();
+         if (this.hovered(mouseX, mouseY, this.seekX() - 4, top - 4, this.seekW() + 8, 12)) {
+             this.draggingSeek = true;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/client/MapDrawerModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/client/MapDrawerModule.java
+@@ -206,7 +206,8 @@
+             if (support == null) continue;
+             placedThisTick.add(target);
+             class_243 hit = InteractionUtil.getPlaceHitVec(target, support);
+-            Runnable action = () -> this.place(target, support, targetBlock);
++            class_2338 actionTarget = target;
++            Runnable action = () -> this.place(actionTarget, support, targetBlock);
+             AntiCheatModule.RotateMode resolvedRotation = this.resolveRotateMode();
+             switch (resolvedRotation) {
+                 case C06: {
+@@ -215,7 +216,7 @@
+                 }
+                 case SMOOTH: 
+                 case ONTICK: {
+-                    OyVey.rotationManager.sync(Angles.pos(hit), 20, action, resolvedRotation, this, () -> this.building && this.isCurrent(target));
++                    OyVey.rotationManager.sync(Angles.pos(hit), 20, action, resolvedRotation, this, () -> this.building && this.isCurrent(actionTarget));
+                     break;
+                 }
+                 case NONE: {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/client/NotificationsModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/client/NotificationsModule.java
+@@ -279,10 +279,10 @@
+             long remainingTime = n3.endTime - now;
+             long animTime = 200L;
+             if (elapsedSinceStart < animTime) {
+-                p = (float)elapsedSinceStart / (float)animTime;
++                float p = (float)elapsedSinceStart / (float)animTime;
+                 animProgress = 1.0f - (float)Math.pow(1.0 - (double)p, 3.0);
+             } else if (remainingTime < 0L) {
+-                p = (float)(-remainingTime) / 220.0f;
++                float p = (float)(-remainingTime) / 220.0f;
+                 animProgress = 1.0f - class_3532.method_15363((float)p, (float)0.0f, (float)1.0f);
+             } else {
+                 animProgress = 1.0f;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/client/SilentDisconnectModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/client/SilentDisconnectModule.java
+@@ -47,13 +47,13 @@
+         if (client.field_1687 == null) {
+             return false;
+         }
+-        class_5250 reason = details == null || details.comp_2853() == null ? class_2561.method_43470((String)"The server closed the connection.") : details.comp_2853();
+-        client.execute(() -> SilentDisconnectModule.lambda$handleServerDisconnect$0(module, client, (class_2561)reason));
++        class_2561 reason = details == null || details.comp_2853() == null ? class_2561.method_43470((String)"The server closed the connection.") : details.comp_2853();
++        client.execute(() -> SilentDisconnectModule.handleDisconnectOnClient(module, client, (class_2561)reason));
+         OyVey.LOGGER.warn("Server disconnected while SilentDisconnect was enabled: {}", (Object)reason.getString());
+         return true;
+     }
+ 
+-    private static /* synthetic */ void lambda$handleServerDisconnect$0(SilentDisconnectModule module, class_310 client, class_2561 reason) {
++    private static /* synthetic */ void handleDisconnectOnClient(SilentDisconnectModule module, class_310 client, class_2561 reason) {
+         if (module.showReason.getValue().booleanValue() && client.field_1705 != null) {
+             client.field_1705.method_1743().method_1812((class_2561)class_2561.method_43470((String)"[SilentDisconnect] ").method_27692(class_124.field_1061).method_10852(reason));
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AntiRegearModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AntiRegearModule.java
+@@ -580,15 +580,11 @@
+     }
+ 
+     private boolean loadKit() {
+-        boolean bl;
+         this.targetKit.clear();
+         String name = AutoRegearModule.INSTANCE != null ? AutoRegearModule.INSTANCE.kitName.getValue() : "default";
+         Path path = AutoRegearModule.getKitPath(name);
+-        if (path == null || !Files.isRegularFile(path, new LinkOption[0])) {
+-            return false;
+-        }
+-        BufferedReader reader = new BufferedReader(new InputStreamReader(Files.newInputStream(path, new OpenOption[0]), StandardCharsets.UTF_8));
+-        try {
++        if (path == null || !Files.isRegularFile(path)) return false;
++        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+             String line;
+             while ((line = reader.readLine()) != null) {
+                 class_2960 id;
+@@ -598,24 +594,10 @@
+                 if (parts.length < 3 || (slot = Integer.parseInt(parts[0].trim())) < 0 || slot > 39 || (item = class_7923.field_41178.method_10223(id = class_2960.method_60654((String)(parts[1].trim() + ":" + parts[2].trim()))).map(class_6880.class_6883::comp_349).orElse(class_1802.field_8162)) == class_1802.field_8162) continue;
+                 this.targetKit.put(slot, item);
+             }
+-            bl = !this.targetKit.isEmpty();
+-        }
+-        catch (Throwable throwable) {
+-            try {
+-                try {
+-                    reader.close();
+-                }
+-                catch (Throwable throwable2) {
+-                    throwable.addSuppressed(throwable2);
+-                }
+-                throw throwable;
+-            }
+-            catch (Exception ignored) {
+-                return false;
+-            }
+-        }
+-        reader.close();
+-        return bl;
++            return !this.targetKit.isEmpty();
++        } catch (Exception ignored) {
++            return false;
++        }
+     }
+ 
+     private int calculateMissingScore() {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoCrystal/AutoCrystalDamage.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoCrystal/AutoCrystalDamage.java
+@@ -65,10 +65,10 @@
+         if (level == null || start == null || end == null) {
+             return null;
+         }
+-        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, (Object)level, (getter, pos) -> {
+-            class_2338 immutablePos;
++        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, level, (getter, pos) -> {
++            class_2338 immutablePos = pos.method_10062();
+             class_2680 state = assumedObsidian != null && assumedObsidian.equals((Object)immutablePos) ? class_2246.field_10540.method_9564() : getter.method_8320(immutablePos);
+-            class_265 shape = state.method_26220((class_1922)getter, immutablePos = pos.method_10062());
++            class_265 shape = state.method_26220((class_1922)getter, immutablePos);
+             if (shape.method_1110()) {
+                 return null;
+             }
+@@ -176,10 +176,10 @@
+     }
+ 
+     private static boolean raycastVisible(class_1937 level, class_243 start, class_243 end, class_2338 assumedObsidian, boolean ignoreBreakable, Set<class_2338> minedPositions, boolean terrain, Set<class_2338> virtualBlocks) {
+-        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, (Object)level, (getter, pos) -> {
+-            class_2338 immutablePos;
++        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, level, (getter, pos) -> {
++            class_2338 immutablePos = pos.method_10062();
+             class_2680 state = virtualBlocks != null && virtualBlocks.contains(immutablePos) || assumedObsidian != null && assumedObsidian.equals((Object)immutablePos) ? class_2246.field_10540.method_9564() : getter.method_8320(immutablePos);
+-            class_265 shape = state.method_26220((class_1922)getter, immutablePos = pos.method_10062());
++            class_265 shape = state.method_26220((class_1922)getter, immutablePos);
+             if (shape.method_1110()) {
+                 return null;
+             }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoCrystalModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoCrystalModule.java
+@@ -724,7 +724,7 @@
+             return null;
+         }
+         if (this.friendProtect.getValue().booleanValue()) {
+-            Set<Object> set = validity.supportNeeded() ? validity.virtualBlocks() : Set.of();
++            Set<class_2338> set = validity.supportNeeded() ? validity.virtualBlocks() : Set.of();
+             if (this.friendDamage(basePos, set) > this.friendProtectDamage.getValue().floatValue()) {
+                 return null;
+             }
+@@ -1688,7 +1688,7 @@
+             if (now < entry.getValue()) continue;
+             expired.add(entry.getKey());
+         }
+-        Iterator<Map.Entry<Integer, Long>> iterator = expired.iterator();
++        Iterator<Integer> iterator = expired.iterator();
+         while (iterator.hasNext()) {
+             int id = (Integer)((Object)iterator.next());
+             this.setDeadAt.remove(id);
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoMineModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoMineModule.java
+@@ -132,7 +132,7 @@
+         if (this.face.getValue().booleanValue()) {
+             yList.add(Float.valueOf(1.1f));
+         }
+-        Iterator<Object> iterator = yList.iterator();
++        Iterator<Float> iterator = yList.iterator();
+         while (iterator.hasNext()) {
+             float y = ((Float)iterator.next()).floatValue();
+             boolean allowWeb = y != -0.8f && y != 0.3f;
+@@ -169,6 +169,7 @@
+                 if (!(AutoMineModule.mc.field_1724.method_33571().method_1022(class_243.method_24953((class_2382)sidePos)) <= this.range.getValue()) || !this.canBreak(sidePos, true) || !this.canPlaceCrystal(sidePos, true) || this.isSurroundPos(sidePos)) continue;
+                 list.add(sidePos);
+             }
++            class_2338 best;
+             if (!list.isEmpty()) {
+                 best = list.stream().min(Comparator.comparingDouble(p -> p.method_19770((class_2374)AutoMineModule.mc.field_1724.method_33571()))).orElse(null);
+                 if (best != null) {
+@@ -176,9 +177,9 @@
+                     return;
+                 }
+             } else {
+-                best = class_2350.class_2353.field_11062.iterator();
+-                while (best.hasNext()) {
+-                    class_2350 ixx = (class_2350)best.next();
++                Iterator<class_2350> directions = class_2350.class_2353.field_11062.iterator();
++                while (directions.hasNext()) {
++                    class_2350 ixx = directions.next();
+                     class_2338 sidePos = feetPos.method_10093(ixx);
+                     if (!(AutoMineModule.mc.field_1724.method_33571().method_1022(class_243.method_24953((class_2382)sidePos)) <= this.range.getValue()) || !this.canBreak(sidePos, true) || !this.canPlaceCrystal(sidePos, false)) continue;
+                     list.add(sidePos);
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoRegearModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoRegearModule.java
+@@ -1055,14 +1055,10 @@
+     }
+ 
+     private boolean loadKit(String name) {
+-        boolean bl;
+         this.targetKit.clear();
+         Path path = AutoRegearModule.getKitPath(name);
+-        if (path == null || !Files.isRegularFile(path, new LinkOption[0])) {
+-            return false;
+-        }
+-        BufferedReader reader = new BufferedReader(new InputStreamReader(Files.newInputStream(path, new OpenOption[0]), StandardCharsets.UTF_8));
+-        try {
++        if (path == null || !Files.isRegularFile(path)) return false;
++        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+             String line;
+             while ((line = reader.readLine()) != null) {
+                 class_2960 identifier;
+@@ -1072,25 +1068,11 @@
+                 if (parts.length < 3 || (slot = Integer.parseInt(parts[0].trim())) == 40 || slot < 0 || slot > 39 || (item = class_7923.field_41178.method_10223(identifier = class_2960.method_60654((String)(parts[1].trim() + ":" + parts[2].trim()))).map(class_6880.class_6883::comp_349).orElse(class_1802.field_8162)) == class_1802.field_8162) continue;
+                 this.targetKit.put(slot, item);
+             }
+-            bl = !this.targetKit.isEmpty();
+-        }
+-        catch (Throwable throwable) {
+-            try {
+-                try {
+-                    reader.close();
+-                }
+-                catch (Throwable throwable2) {
+-                    throwable.addSuppressed(throwable2);
+-                }
+-                throw throwable;
+-            }
+-            catch (Exception ignored) {
+-                this.targetKit.clear();
+-                return false;
+-            }
+-        }
+-        reader.close();
+-        return bl;
++            return !this.targetKit.isEmpty();
++        } catch (Exception ignored) {
++            this.targetKit.clear();
++            return false;
++        }
+     }
+ 
+     private void swing(class_1268 hand) {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoSpearPlusModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoSpearPlusModule.java
+@@ -202,23 +202,23 @@
+         }
+         switch (this.state.ordinal()) {
+             case 1: {
+-                class_243 class_2432 = this.retreatGoal;
++                goal = this.retreatGoal;
+                 break;
+             }
+             case 2: {
+-                class_243 class_2432 = this.aimPoint();
++                goal = this.aimPoint();
+                 break;
+             }
+             case 3: {
+-                class_243 class_2432 = this.passGoal;
++                goal = this.passGoal;
+                 break;
+             }
+             case 4: {
+-                class_243 class_2432 = this.returnGoal;
++                goal = this.returnGoal;
+                 break;
+             }
+             default: {
+-                class_243 class_2432 = goal = null;
++                goal = null;
+             }
+         }
+         if (goal == null) {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoTrapModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/AutoTrapModule.java
+@@ -291,7 +291,7 @@
+             }
+         }
+         if (this.headExtend.getValue().booleanValue()) {
+-            for (Object x : (Object)new int[]{1, 0, -1}) {
++            for (int x : new int[]{1, 0, -1}) {
+                 for (int z : new int[]{1, 0, -1}) {
+                     offset = position.method_10069(z, 0, (int)x);
+                     if (!this.occupies(enemy, offset) || !this.haltAfter(this.tryPlace(offset.method_10086(headOffset), this.headBlockChoice()))) continue;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/BlockLagModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/BlockLagModule.java
+@@ -429,7 +429,7 @@
+                 nearby.add(BlockLagModule.blockPos(BlockLagModule.mc.field_1724.method_23317() + x, BlockLagModule.mc.field_1724.method_23318(), BlockLagModule.mc.field_1724.method_23321() + z));
+             }
+         }
+-        Object object = nearby.iterator();
++        java.util.Iterator<class_2338> object = nearby.iterator();
+         while (object.hasNext()) {
+             class_2338 pos2 = (class_2338)object.next();
+             if (!this.intersectsPlayer(pos2) || BlockLagModule.mc.field_1687.method_8320(pos2).method_45474() || this.headFill.getValue().booleanValue() && BlockLagModule.mc.field_1687.method_8320(pos2.method_10084()).method_45474()) continue;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/CrystalAura/CrystalCalcManager.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/CrystalAura/CrystalCalcManager.java
+@@ -62,7 +62,7 @@
+             return;
+         }
+         CompletableFuture.runAsync(() -> {
+-            ArrayList<CrystalData<Object>> tempResults = new ArrayList<CrystalData<Object>>();
++            ArrayList<CrystalData<?>> tempResults = new ArrayList<>();
+             for (class_1297 entity : mc.field_1687.method_8390(class_1511.class, mc.field_1724.method_5829().method_1014(this.module.breakRange.getValue().doubleValue()), class_1297::method_5805)) {
+                 float selfDamage;
+                 if (this.module.optimizer.isDead(entity.method_5628()) || (double)(selfDamage = AutoCrystalDamage.calculateEntity((class_1937)mc.field_1687, (class_1297)mc.field_1724, entity.method_73189(), Set.of(), false)) > this.module.maxSelfDamage.getValue()) continue;
+@@ -99,7 +99,7 @@
+         ArrayList<CrystalData<class_1297>> list = new ArrayList<CrystalData<class_1297>>();
+         for (CrystalData<?> data : this.results) {
+             if (!(data.getValue() instanceof class_1297)) continue;
+-            list.add(data);
++            list.add((CrystalData<class_1297>)(CrystalData<?>)data);
+         }
+         return list;
+     }
+@@ -108,7 +108,7 @@
+         ArrayList<CrystalData<class_2338>> list = new ArrayList<CrystalData<class_2338>>();
+         for (CrystalData<?> data : this.results) {
+             if (!(data.getValue() instanceof class_2338)) continue;
+-            list.add(data);
++            list.add((CrystalData<class_2338>)(CrystalData<?>)data);
+         }
+         return list;
+     }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/CrystalAuraModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/CrystalAuraModule.java
+@@ -555,8 +555,8 @@
+                 this.attackPackets.clear();
+             }
+         }
+-        if ((target1 = event.getPacket()) instanceof class_2604) {
+-            packet = (class_2604)target1;
++        if (event.getPacket() instanceof class_2604 spawnPacket) {
++            packet = spawnPacket;
+             int entityId = packet.method_11167();
+             if (entityId > this.highestId) {
+                 this.highestId = entityId;
+@@ -592,9 +592,8 @@
+                 }
+             }
+         }
+-        if ((intListIterator = event.getPacket()) instanceof class_2716) {
+-            packet = (class_2716)intListIterator;
+-            intListIterator = packet.method_36548().iterator();
++        if (event.getPacket() instanceof class_2716 removePacket) {
++            intListIterator = removePacket.method_36548().iterator();
+             while (intListIterator.hasNext()) {
+                 int id = (Integer)intListIterator.next();
+                 Long time = this.attackPackets.remove(id);
+@@ -942,7 +941,7 @@
+     }
+ 
+     private static String blockKey(class_2680 state) {
+-        return class_7923.field_41175.method_10221((Object)state.method_26204()).toString();
++        return class_7923.field_41175.method_10221(state.method_26204()).toString();
+     }
+ 
+     private boolean isValidDoublePos(class_2338 pos1, class_2338 pos2) {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/OffhandModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/OffhandModule.java
+@@ -165,27 +165,27 @@
+                     throw new MatchException(null, null);
+                 }
+                 case 0: {
+-                    class_1792 class_17922 = null;
++                    offhandTarget = null;
+                     break;
+                 }
+                 case 1: {
+-                    class_1792 class_17922 = class_1802.field_8288;
++                    offhandTarget = class_1802.field_8288;
+                     break;
+                 }
+                 case 2: {
+-                    class_1792 class_17922 = class_1802.field_8301;
++                    offhandTarget = class_1802.field_8301;
+                     break;
+                 }
+                 case 3: {
+-                    class_1792 class_17922 = class_1802.field_8463;
++                    offhandTarget = class_1802.field_8463;
+                     break;
+                 }
+                 case 4: {
+-                    class_1792 class_17922 = class_1802.field_8255;
++                    offhandTarget = class_1802.field_8255;
+                     break;
+                 }
+                 case 5: {
+-                    class_1792 class_17922 = offhandTarget = class_1802.field_8233;
++                    offhandTarget = class_1802.field_8233;
+                 }
+             }
+         }
+@@ -371,7 +371,7 @@
+     }
+ 
+     private class_239.class_240 raycast(class_243 start, class_243 end) {
+-        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, (Object)OffhandModule.mc.field_1687, (level, pos) -> {
++        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, OffhandModule.mc.field_1687, (level, pos) -> {
+             class_2680 state = level.method_8320(pos);
+             if (state.method_26204().method_9520() < 600.0f) {
+                 return null;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/PistonCrystalModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/PistonCrystalModule.java
+@@ -825,7 +825,7 @@
+     }
+ 
+     private class_1657 findTarget() {
+-        return PistonCrystalModule.mc.field_1687.method_18456().stream().filter(player -> player != PistonCrystalModule.mc.field_1724).filter(class_1309::method_5805).filter(player -> !player.method_7325()).filter(player -> !player.method_68878()).filter(player -> OyVey.friendManager == null || !OyVey.friendManager.isFriend((class_1657)player)).filter(player -> PistonCrystalModule.mc.field_1724.method_5858((class_1297)player) <= this.targetRange.getValue() * this.targetRange.getValue()).min(Comparator.comparingDouble(player -> PistonCrystalModule.mc.field_1724.method_5858((class_1297)player)).thenComparingInt(class_1297::method_5628)).orElse(null);
++        return PistonCrystalModule.mc.field_1687.method_18456().stream().filter(player -> player != PistonCrystalModule.mc.field_1724).filter(class_1309::method_5805).filter(player -> !player.method_7325()).filter(player -> !player.method_68878()).filter(player -> OyVey.friendManager == null || !OyVey.friendManager.isFriend((class_1657)player)).filter(player -> PistonCrystalModule.mc.field_1724.method_5858((class_1297)player) <= this.targetRange.getValue() * this.targetRange.getValue()).min(Comparator.comparingDouble((class_1657 player) -> PistonCrystalModule.mc.field_1724.method_5858((class_1297)player)).thenComparingInt(class_1297::method_5628)).orElse(null);
+     }
+ 
+     private AntiCheatModule.RotateMode resolveRotateMode() {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/combat/SurroundModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/combat/SurroundModule.java
+@@ -170,7 +170,7 @@
+         Runnable action = new Runnable(){
+             final /* synthetic */ SurroundModule this$0;
+             {
+-                this.this$0 = this$0;
++                this.this$0 = SurroundModule.this;
+             }
+ 
+             @Override
+@@ -193,7 +193,7 @@
+                 OyVey.rotationManager.sync(Angles.pos(hit), 700, action, this.resolveRotateMode().toClientMode(), this, new BooleanSupplier(){
+                     final /* synthetic */ SurroundModule this$0;
+                     {
+-                        this.this$0 = this$0;
++                        this.this$0 = SurroundModule.this;
+                     }
+ 
+                     @Override
+--- a/src/main/java/me/alpha432/oyvey/features/modules/hud/ArrayListHudModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/hud/ArrayListHudModule.java
+@@ -170,7 +170,7 @@
+                 Color bgColorValue = this.bgColor.getValue();
+                 float cornerRadius = this.bgRadius.getValue().floatValue();
+                 rowY = y;
+-                ArrayList<StrinovaBlur.BloomRect> bloomRects = this.bloom.getValue() != false ? new ArrayList<StrinovaBlur.BloomRect>(rows.size()) : List.of();
++                List<StrinovaBlur.BloomRect> bloomRects = this.bloom.getValue() != false ? new ArrayList<StrinovaBlur.BloomRect>(rows.size()) : List.of();
+                 for (int index = 0; index < rows.size(); ++index) {
+                     RowLayout row = (RowLayout)rows.get(index);
+                     int bgAlpha = Math.round((float)bgColorValue.getAlpha() * ((float)row.alpha() / 255.0f));
+@@ -187,7 +187,7 @@
+                         RoundedRect.fillCorners(event.getContext(), bgX, rowY, bgWidth, rowHeight, topLeft, topRight, bottomRight, bottomLeft, bgArgb);
+                     }
+                     if (bloomRects instanceof ArrayList) {
+-                        ArrayList<StrinovaBlur.BloomRect> list = bloomRects;
++                        List<StrinovaBlur.BloomRect> list = bloomRects;
+                         list.add(new StrinovaBlur.BloomRect(bgX, rowY, bgWidth, rowHeight, topLeft, topRight, bottomRight, bottomLeft));
+                     }
+                     rowY += rowHeight;
+@@ -298,7 +298,7 @@
+             if (!entry2.active && !(entry2.progress > 0.001f)) continue;
+             result.add(entry2);
+         }
+-        result.sort(Comparator.comparingInt(entry -> FontRenderUtil.width(entry.text)).reversed().thenComparing(entry -> entry.text));
++        result.sort(Comparator.comparingInt((Entry entry) -> FontRenderUtil.width(entry.text)).reversed().thenComparing(entry -> entry.text));
+         return result;
+     }
+ 
+--- a/src/main/java/me/alpha432/oyvey/features/modules/hud/PvpInfoHudModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/hud/PvpInfoHudModule.java
+@@ -62,29 +62,29 @@
+         class_332 context = event.getContext();
+         int curX = (int)this.getX();
+         int curY = (int)this.getY();
+-        ArrayList<CallSite> items = new ArrayList<CallSite>();
++        ArrayList<String> items = new ArrayList<>();
+         class_1657 nearestEnemy = this.getNearestEnemy(12.0);
+         if (this.showHtr.getValue().booleanValue()) {
+             boolean inHitRange = nearestEnemy != null && PvpInfoHudModule.mc.field_1724.method_5739((class_1297)nearestEnemy) <= 4.0f;
+-            items.add((CallSite)((Object)(String.valueOf(inHitRange ? class_124.field_1060 : class_124.field_1079) + "HTR")));
++            items.add(String.valueOf(inHitRange ? class_124.field_1060 : class_124.field_1079) + "HTR");
+         }
+         if (this.showPlr.getValue().booleanValue()) {
+             boolean playerNearby = nearestEnemy != null && PvpInfoHudModule.mc.field_1724.method_5739((class_1297)nearestEnemy) <= 10.0f;
+-            items.add((CallSite)((Object)(String.valueOf(playerNearby ? class_124.field_1060 : class_124.field_1079) + "PLR")));
++            items.add(String.valueOf(playerNearby ? class_124.field_1060 : class_124.field_1079) + "PLR");
+         }
+         if (this.showPing.getValue().booleanValue()) {
+             int ping = this.getPlayerPing();
+             class_124 pingColor = ping < 40 ? class_124.field_1060 : (ping < 80 ? class_124.field_1054 : class_124.field_1061);
+-            items.add((CallSite)((Object)(String.valueOf(pingColor) + String.valueOf(ping) + " MS")));
++            items.add(String.valueOf(pingColor) + String.valueOf(ping) + " MS");
+         }
+         if (this.showTotem.getValue().booleanValue()) {
+             int totems = this.countTotems();
+             class_124 totemColor = totems > 0 ? class_124.field_1060 : class_124.field_1061;
+-            items.add((CallSite)((Object)(String.valueOf(totemColor) + String.valueOf(totems))));
++            items.add(String.valueOf(totemColor) + String.valueOf(totems));
+         }
+         if (this.showLby.getValue().booleanValue()) {
+             boolean inSafeHole = this.isPlayerInSafeHole();
+-            items.add((CallSite)((Object)(String.valueOf(inSafeHole ? class_124.field_1060 : class_124.field_1079) + "LBY")));
++            items.add(String.valueOf(inSafeHole ? class_124.field_1060 : class_124.field_1079) + "LBY");
+         }
+         if (items.isEmpty()) {
+             return;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/misc/AntiHungerModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/misc/AntiHungerModule.java
+@@ -42,9 +42,9 @@
+             return;
+         }
+         if (this.ground.getValue().booleanValue() && (class_25962 = event.getPacket()) instanceof class_2828) {
+-            packet = (class_2828)class_25962;
++            class_2828 movementPacket = (class_2828)class_25962;
+             if (AntiHungerModule.mc.field_1724.field_6017 <= 0.0 && !AntiHungerModule.mc.field_1761.method_2923()) {
+-                ((IPlayerMovePacket)packet).lalahack$setOnGround(false);
++                ((IPlayerMovePacket)movementPacket).lalahack$setOnGround(false);
+             }
+         }
+     }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/misc/DebugModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/misc/DebugModule.java
+@@ -223,7 +223,7 @@
+                 this.scheduler.schedule(() -> class_310.method_1551().execute(() -> {
+                     if (mc.method_1562() != null) {
+                         try {
+-                            packet.method_65081((class_2547)mc.method_1562());
++                            ((class_2596)packet).method_65081(mc.method_1562());
+                         }
+                         catch (Throwable throwable) {
+                             // empty catch block
+--- a/src/main/java/me/alpha432/oyvey/features/modules/misc/FakePlayerModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/misc/FakePlayerModule.java
+@@ -284,7 +284,7 @@
+     }
+ 
+     private class_239.class_240 raycast(class_243 start, class_243 end) {
+-        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, (Object)FakePlayerModule.mc.field_1687, (level, pos) -> {
++        class_3965 result = (class_3965)class_1922.method_17744((class_243)start, (class_243)end, FakePlayerModule.mc.field_1687, (level, pos) -> {
+             class_2680 state = level.method_8320(pos);
+             if (state.method_26204().method_9520() < 600.0f) {
+                 return null;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/misc/TooltipsModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/misc/TooltipsModule.java
+@@ -46,7 +46,7 @@
+     public final Setting<Boolean> maps = this.register(new Setting<Boolean>("Maps", Boolean.valueOf(true), "Show a 128x128 map preview when hovering a filled map."));
+     public final Setting<Boolean> shulkerSpy = this.register(new Setting<Boolean>("ShulkerSpy", Boolean.valueOf(true), "Show the contents of shulker boxes held by nearby players."));
+     public final Setting<Boolean> own = this.register(new Setting<Boolean>("Own", Boolean.valueOf(true), "Include your own held shulker box in ShulkerSpy."));
+-    public final Setting<Double> range = this.register(new Setting<String>("Range", (String)((Object)Double.valueOf(8.0)), (String)((Object)Double.valueOf(2.0)), (String)((Object)Double.valueOf(32.0)), "Maximum distance used by ShulkerSpy."));
++    public final Setting<Double> range = this.register(new Setting<Double>("Range", 8.0, 2.0, 32.0, "Maximum distance used by ShulkerSpy."));
+ 
+     public TooltipsModule() {
+         super("ToolTips", "Earthhack item tooltip controls", Module.Category.MISC);
+--- a/src/main/java/me/alpha432/oyvey/features/modules/movement/AccelerationModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/movement/AccelerationModule.java
+@@ -218,7 +218,7 @@
+             }
+             return;
+         }
+-        Optional knockbackOpt = explosion.comp_2884();
++        Optional<class_243> knockbackOpt = explosion.comp_2884();
+         boolean hasKnockbackOpt = knockbackOpt.isPresent();
+         class_243 kbVec = knockbackOpt.orElse(class_243.field_1353);
+         double kbLenSqr = kbVec.method_1027();
+--- a/src/main/java/me/alpha432/oyvey/features/modules/movement/PearlClipModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/movement/PearlClipModule.java
+@@ -422,11 +422,11 @@
+             for (int z : new int[]{1, -1}) {
+                 class_243 point;
+                 double distance;
+-                boolean candidate;
++                
+                 class_2338 xPos = base.method_10069(x, 0, 0);
+                 class_2338 zPos = base.method_10069(0, 0, z);
+                 class_2338 diagonal = base.method_10069(x, 0, z);
+-                boolean bl = this.onlyHard.getValue().booleanValue() ? this.isHard(xPos) || this.isHard(zPos) || this.isHard(diagonal) : (candidate = !PearlClipModule.mc.field_1687.method_8320(xPos).method_26215() || !PearlClipModule.mc.field_1687.method_8320(zPos).method_26215() || !PearlClipModule.mc.field_1687.method_8320(diagonal).method_26215());
++                boolean candidate = this.onlyHard.getValue().booleanValue() ? this.isHard(xPos) || this.isHard(zPos) || this.isHard(diagonal) : (!PearlClipModule.mc.field_1687.method_8320(xPos).method_26215() || !PearlClipModule.mc.field_1687.method_8320(zPos).method_26215() || !PearlClipModule.mc.field_1687.method_8320(diagonal).method_26215());
+                 if (!candidate || !((distance = (point = center.method_1031((double)x * this.factor.getValue(), 0.0, (double)z * this.factor.getValue())).method_1025(PearlClipModule.mc.field_1724.method_73189())) < closestDistance)) continue;
+                 closestDistance = distance;
+                 closest = point;
+--- a/src/main/java/me/alpha432/oyvey/features/modules/movement/SprintModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/movement/SprintModule.java
+@@ -21,7 +21,7 @@
+ 
+     @Override
+     public void onTick() {
+-        boolean allowed;
++        
+         boolean moving;
+         if (SprintModule.nullCheck() || SprintModule.mc.field_1755 != null || SprintModule.mc.field_1724.method_6128() || SprintModule.mc.field_1724.method_5799() || SprintModule.mc.field_1724.method_5771()) {
+             return;
+@@ -29,7 +29,7 @@
+         class_10185 input = SprintModule.mc.field_1724.field_3913.field_54155;
+         boolean forward = input.comp_3159();
+         boolean bl = moving = forward || input.comp_3160() || input.comp_3161() || input.comp_3162();
+-        boolean bl2 = this.mode.getValue() == Mode.Rage ? moving : (allowed = this.mode.getValue() == Mode.Directional ? moving : forward);
++        boolean allowed = this.mode.getValue() == Mode.Rage ? moving : (this.mode.getValue() == Mode.Directional ? moving : forward);
+         if (this.omni.getValue().booleanValue()) {
+             allowed = moving;
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/movement/TeleportModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/movement/TeleportModule.java
+@@ -141,7 +141,7 @@
+     }
+ 
+     private void teleportNearTarget(class_1657 target) {
+-        class_2338 chosen;
++        
+         if (target == null) {
+             this.teleportForward();
+             return;
+@@ -180,7 +180,7 @@
+                 }
+             }
+         }
+-        class_2338 class_23382 = bestHole != null ? bestHole : (chosen = bestDiffY != null ? bestDiffY : bestSameY);
++        class_2338 chosen = bestHole != null ? bestHole : (bestDiffY != null ? bestDiffY : bestSameY);
+         if (chosen != null) {
+             this.teleportToBlockTop(chosen);
+         } else {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/player/XCarryModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/player/XCarryModule.java
+@@ -145,51 +145,27 @@
+     }
+ 
+     private void loadKit(String name) {
+-        block13: {
+-            this.loadedKit.clear();
+-            if (name == null || name.isEmpty()) {
+-                return;
+-            }
+-            Path path = AutoRegearModule.getKitPath(name);
+-            if (path == null || !Files.isRegularFile(path, new LinkOption[0])) {
+-                return;
+-            }
+-            try {
+-                BufferedReader reader = new BufferedReader(new InputStreamReader(Files.newInputStream(path, new OpenOption[0]), StandardCharsets.UTF_8));
+-                block9: while (true) {
+-                    String line;
+-                    while ((line = reader.readLine()) != null) {
+-                        String[] parts;
+-                        if ((line = line.trim()).isEmpty() || (parts = line.split(":")).length < 3) continue;
+-                        try {
+-                            String idStr;
+-                            class_2960 identifier;
+-                            class_1792 item;
+-                            int slot = Integer.parseInt(parts[0].trim());
+-                            if (slot < 0 || slot >= 36 || (item = class_7923.field_41178.method_10223(identifier = class_2960.method_60654((String)(idStr = parts[1].trim() + ":" + parts[2].trim()))).map(class_6880.class_6883::comp_349).orElse(class_1802.field_8162)) == class_1802.field_8162) continue block9;
+-                            this.loadedKit.put(slot, item);
+-                            continue block9;
+-                        }
+-                        catch (NumberFormatException numberFormatException) {
+-                        }
+-                    }
+-                    break block13;
+-                    {
+-                        continue block9;
+-                        break;
+-                    }
+-                    break;
+-                }
+-                finally {
+-                    reader.close();
+-                }
+-            }
+-            catch (Exception e) {
+-                e.printStackTrace();
+-            }
+-        }
+-    }
+-
++        this.loadedKit.clear();
++        if (name == null || name.isEmpty()) return;
++        Path path = AutoRegearModule.getKitPath(name);
++        if (path == null || !Files.isRegularFile(path)) return;
++        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
++            String line;
++            while ((line = reader.readLine()) != null) {
++                String[] parts = line.trim().split(":");
++                if (parts.length < 3) continue;
++                try {
++                    int slot = Integer.parseInt(parts[0].trim());
++                    if (slot < 0 || slot >= 36) continue;
++                    class_2960 id = class_2960.method_60654(parts[1].trim() + ":" + parts[2].trim());
++                    class_1792 item = class_7923.field_41178.method_10223(id).map(class_6880.class_6883::comp_349).orElse(class_1802.field_8162);
++                    if (item != class_1802.field_8162) this.loadedKit.put(slot, item);
++                } catch (NumberFormatException ignored) { }
++            }
++        } catch (Exception e) {
++            e.printStackTrace();
++        }
++    }
+     private boolean tickSorter() {
+         Setting[] enables = new Setting[]{this.slot1Enable, this.slot2Enable, this.slot3Enable, this.slot4Enable};
+         Setting[] items = new Setting[]{this.slot1Item, this.slot2Item, this.slot3Item, this.slot4Item};
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/BreakESPModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/BreakESPModule.java
+@@ -157,8 +157,8 @@
+     }
+ 
+     private void renderData(Render3DEvent event, BreakData data, boolean isDouble) {
+-        Color boxColor;
+-        Color fillColor;
++        
++        
+         class_1657 player = data.entity();
+         if (player == null || data.pos == null || !data.complete && data.failed) {
+             return;
+@@ -167,8 +167,8 @@
+         double eased = this.ease.getValue().inc((float)amount);
+         double inset = 0.5 * (1.0 - eased);
+         class_238 bounds = new class_238(data.pos).method_1014(-inset);
+-        Color color = isDouble ? this.secondFill.getValue() : (fillColor = this.friend(player) ? this.friendFill.getValue() : this.fill.getValue());
+-        Color color2 = isDouble ? this.secondBox.getValue() : (boxColor = this.friend(player) ? this.friendBox.getValue() : this.box.getValue());
++        Color fillColor = isDouble ? this.secondFill.getValue() : (this.friend(player) ? this.friendFill.getValue() : this.fill.getValue());
++        Color boxColor = isDouble ? this.secondBox.getValue() : (this.friend(player) ? this.friendBox.getValue() : this.box.getValue());
+         if (fillColor.getAlpha() > 0) {
+             RenderUtil.drawBoxFilled(event.getMatrix(), bounds, fillColor);
+         }
+@@ -176,8 +176,8 @@
+             RenderUtil.drawBox(event.getMatrix(), bounds, boxColor, 1.0f);
+         }
+         if (this.progress.getValue().booleanValue()) {
+-            String label;
+-            String string = isDouble ? "Double" : (data.failed ? "Failed" : (label = data.complete ? "Broke" : this.decimal.format(amount * 100.0)));
++            
++            String label = isDouble ? "Double" : (data.failed ? "Failed" : (data.complete ? "Broke" : this.decimal.format(amount * 100.0)));
+             int labelColor = isDouble ? DOUBLE.getRGB() : (data.complete ? (BreakESPModule.mc.field_1687.method_8320(data.pos).method_26215() ? END.getRGB() : START.getRGB()) : BreakESPModule.lerp(START, END, amount).getRGB());
+             this.renderLabel(event.getMatrix(), player.method_5477().getString(), data.pos, 0.15, Color.WHITE.getRGB());
+             this.renderLabel(event.getMatrix(), label, data.pos, -0.15, labelColor);
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/CameraModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/CameraModule.java
+@@ -197,9 +197,7 @@
+         GpuTexture gpuTexture = mc.method_1522().method_30277();
+         if (gpuTexture instanceof class_10868) {
+             class_10868 texture = (class_10868)gpuTexture;
+-            gpuTexture = RenderSystem.getDevice();
+-            if (gpuTexture instanceof class_10865) {
+-                class_10865 device = (class_10865)gpuTexture;
++            if (RenderSystem.getDevice() instanceof class_10865 device) {
+                 return texture.method_68426(device.method_68401(), null);
+             }
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/HoleESPModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/HoleESPModule.java
+@@ -191,12 +191,12 @@
+             double near = Math.min(this.minRange.getValue(), this.maxRange.getValue());
+             double far = Math.max(this.minRange.getValue(), this.maxRange.getValue());
+             for (HoleManager.Hole hole : OyVey.holeManager.getHoles()) {
+-                float opacity;
++                
+                 double distanceSq;
+                 Profile p = (Profile)profiles.get((Object)hole.holeType());
+                 if (!p.enabled || (distanceSq = HoleESPModule.mc.field_1724.method_5649((double)hole.pos().method_10263() + (double)hole.width() * 0.5, (double)hole.pos().method_10264() + 0.5, (double)hole.pos().method_10260() + (double)hole.depth() * 0.5)) > rangeSq) continue;
+                 double distance = Math.sqrt(distanceSq);
+-                float f = !this.fade.getValue().booleanValue() ? 1.0f : (far == near ? (distance < far ? 1.0f : 0.0f) : (opacity = (float)Math.clamp((far - distance) / (far - near), 0.0, 1.0)));
++                float opacity = !this.fade.getValue().booleanValue() ? 1.0f : (far == near ? (distance < far ? 1.0f : 0.0f) : ((float)Math.clamp((far - distance) / (far - near), 0.0, 1.0)));
+                 if (opacity <= 0.0f) continue;
+                 int fillColor = HoleESPModule.alpha(p.box, opacity).getRGB();
+                 int lineColor = HoleESPModule.alpha(p.line, opacity).getRGB();
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/LogESPModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/LogESPModule.java
+@@ -124,7 +124,7 @@
+     }
+ 
+     private String label(Spot spot) {
+-        Object label = spot.name();
++        String label = spot.name();
+         if (this.health.getValue().booleanValue()) {
+             label = (String)label + " " + Math.round(spot.health() + spot.absorption());
+         }
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/TracersModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/TracersModule.java
+@@ -101,7 +101,7 @@
+         if (TracersModule.nullCheck()) {
+             return;
+         }
+-        TracersModule.mc.field_1690.method_42448().method_41748((Object)false);
++        TracersModule.mc.field_1690.method_42448().method_41748(false);
+         if (this.item.getValue().booleanValue() || this.player.getValue().booleanValue() || this.donkey.getValue().booleanValue()) {
+             for (class_1297 entity : TracersModule.mc.field_1687.method_18112()) {
+                 if (entity instanceof class_1542 && this.item.getValue().booleanValue()) {
+--- a/src/main/java/me/alpha432/oyvey/features/modules/render/WeatherModule.java
++++ b/src/main/java/me/alpha432/oyvey/features/modules/render/WeatherModule.java
+@@ -9,8 +9,8 @@
+ public class WeatherModule
+ extends Module {
+     public final Setting<Boolean> snow = this.register(new Setting<Boolean>("Snow", Boolean.valueOf(true), "Render snow instead of rain in every biome."));
+-    public final Setting<Integer> height = this.register(new Setting<String>("Height", (String)((Object)Integer.valueOf(0)), (String)((Object)Integer.valueOf(-64)), (String)((Object)Integer.valueOf(320)), "Bottom Y level where weather columns stop rendering."));
+-    public final Setting<Float> strength = this.register(new Setting<String>("Strength", (String)((Object)Float.valueOf(0.8f)), (String)((Object)Float.valueOf(0.1f)), (String)((Object)Float.valueOf(2.0f)), "Opacity/intensity multiplier for the weather columns."));
++    public final Setting<Integer> height = this.register(new Setting<Integer>("Height", 0, -64, 320, "Bottom Y level where weather columns stop rendering."));
++    public final Setting<Float> strength = this.register(new Setting<Float>("Strength", 0.8f, 0.1f, 2.0f, "Opacity/intensity multiplier for the weather columns."));
+ 
+     public WeatherModule() {
+         super("Weather", "Controls rain and snow rendering", Module.Category.RENDER);
+--- a/src/main/java/me/alpha432/oyvey/features/settings/Setting.java
++++ b/src/main/java/me/alpha432/oyvey/features/settings/Setting.java
+@@ -221,7 +221,7 @@
+     public void setEnumValue(String value) {
+         for (Enum e : (Enum[])((Enum)this.value).getClass().getEnumConstants()) {
+             if (!e.name().equalsIgnoreCase(value)) continue;
+-            this.value = e;
++            this.value = (T)e;
+         }
+     }
+ 
+@@ -234,7 +234,7 @@
+     }
+ 
+     public void increaseEnum() {
+-        this.plannedValue = EnumConverter.increaseEnum((Enum)this.value);
++        this.plannedValue = (T)EnumConverter.increaseEnum((Enum)this.value);
+         ClientEvent event = new ClientEvent(this);
+         Util.EVENT_BUS.post(event);
+         if (!event.isCancelled()) {
+@@ -245,7 +245,7 @@
+     }
+ 
+     public void increaseEnumNoEvent() {
+-        this.value = EnumConverter.increaseEnum((Enum)this.value);
++        this.value = (T)EnumConverter.increaseEnum((Enum)this.value);
+     }
+ 
+     public String getType() {
+--- a/src/main/java/me/alpha432/oyvey/features/settings/SettingFactory.java
++++ b/src/main/java/me/alpha432/oyvey/features/settings/SettingFactory.java
+@@ -27,7 +27,7 @@
+     }
+ 
+     default public <T extends Number> Setting<T> num(String name, T value, T min, T max, String description) {
+-        return this.register(new Setting<String>(name, (String)((Object)value), (String)((Object)min), (String)((Object)max), description));
++        return this.register(new Setting<T>(name, value, min, max, description));
+     }
+ 
+     default public <T extends Number> Setting<T> num(String name, T value, T min, T max, T step) {
+--- a/src/main/java/me/alpha432/oyvey/manager/CommandManager.java
++++ b/src/main/java/me/alpha432/oyvey/manager/CommandManager.java
+@@ -76,7 +76,7 @@
+ 
+     public void onChatSent(String message) {
+         try {
+-            int result = this.dispatcher.execute(message.substring(this.commandPrefix.length()).trim(), (Object)this);
++            int result = this.dispatcher.execute(message.substring(this.commandPrefix.length()).trim(), this);
+             if (result == 0) {
+                 Command.sendMessage("{red} Failed to execute command", MessageSignatures.SUCCESS);
+             }
+--- a/src/main/java/me/alpha432/oyvey/manager/ServerManager.java
++++ b/src/main/java/me/alpha432/oyvey/manager/ServerManager.java
+@@ -33,7 +33,7 @@
+             tickTime = 50.0f;
+         }
+         float tps = 1000.0f / tickTime;
+-        if (f > 20.0f) {
++        if (tps > 20.0f) {
+             tps = 20.0f;
+         }
+         System.arraycopy(this.tpsCounts, 0, this.tpsCounts, 1, this.tpsCounts.length - 1);
+@@ -43,7 +43,7 @@
+             total += (double)f2;
+         }
+         total /= (double)this.tpsCounts.length;
+-        if (d > 20.0) {
++        if (total > 20.0) {
+             total = 20.0;
+         }
+         this.tps = (float)total;
+--- a/src/main/java/me/alpha432/oyvey/manager/ShaderManager.java
++++ b/src/main/java/me/alpha432/oyvey/manager/ShaderManager.java
+@@ -582,22 +582,11 @@
+     }
+ 
+     private static int framebufferId(class_276 target) {
+-        class_10868 texture;
+-        GpuTexture gpuTexture;
+-        block3: {
+-            block2: {
+-                gpuTexture = target.method_30277();
+-                if (!(gpuTexture instanceof class_10868)) break block2;
+-                texture = (class_10868)gpuTexture;
+-                gpuTexture = RenderSystem.getDevice();
+-                if (gpuTexture instanceof class_10865) break block3;
+-            }
+-            return 0;
+-        }
+-        class_10865 device = (class_10865)gpuTexture;
+-        return texture.method_68426(device.method_68401(), null);
+-    }
+-
++        if (target.method_30277() instanceof class_10868 texture && RenderSystem.getDevice() instanceof class_10865 device) {
++            return texture.method_68426(device.method_68401(), null);
++        }
++        return 0;
++    }
+     private static float red(Color color) {
+         return (float)color.getRed() / 255.0f;
+     }
+--- a/src/main/java/me/alpha432/oyvey/util/InteractionUtil.java
++++ b/src/main/java/me/alpha432/oyvey/util/InteractionUtil.java
+@@ -262,8 +262,8 @@
+             return false;
+         }
+         if (!allowOccupiedTarget) {
+-            boolean placeable;
+-            boolean bl = ignoreEntities ? InteractionUtil.mc.field_1687.method_8320(pos).method_45474() : (placeable = allowLocalPlayer ? InteractionUtil.isPlaceableInSelf(pos) : InteractionUtil.isPlaceable(pos, false));
++            
++            boolean placeable = ignoreEntities ? InteractionUtil.mc.field_1687.method_8320(pos).method_45474() : (allowLocalPlayer ? InteractionUtil.isPlaceableInSelf(pos) : InteractionUtil.isPlaceable(pos, false));
+             if (!placeable) {
+                 return false;
+             }
+@@ -544,7 +544,7 @@
+                 catch (Throwable ignored) {
+                     continue;
+                 }
+-                if (!Module.class.isAssignableFrom(clazz) || (module = OyVey.moduleManager.getModuleByClass(clazz)) == null || !((Module)module).isEnabled()) continue;
++                if (!Module.class.isAssignableFrom(clazz) || (module = OyVey.moduleManager.getModuleByClass(clazz.asSubclass(Module.class))) == null || !((Module)module).isEnabled()) continue;
+                 for (Field field : clazz.getDeclaredFields()) {
+                     Setting setting;
+                     field.setAccessible(true);
+--- a/src/main/java/me/alpha432/oyvey/util/lang/Translations.java
++++ b/src/main/java/me/alpha432/oyvey/util/lang/Translations.java
+@@ -108,35 +108,13 @@
+     }
+ 
+     private static byte[] readResource(class_310 minecraft, String path) {
+-        byte[] byArray;
+-        block8: {
+-            class_2960 id = class_2960.method_60655((String)"lalahack", (String)path);
+-            InputStream stream = minecraft.method_1478().open(id);
+-            try {
+-                byArray = stream.readAllBytes();
+-                if (stream == null) break block8;
+-            }
+-            catch (Throwable throwable) {
+-                try {
+-                    if (stream != null) {
+-                        try {
+-                            stream.close();
+-                        }
+-                        catch (Throwable throwable2) {
+-                            throwable.addSuppressed(throwable2);
+-                        }
+-                    }
+-                    throw throwable;
+-                }
+-                catch (Throwable ignored) {
+-                    return null;
+-                }
+-            }
+-            stream.close();
+-        }
+-        return byArray;
+-    }
+-
++        class_2960 id = class_2960.method_60655("lalahack", path);
++        try (InputStream stream = minecraft.method_1478().open(id)) {
++            return stream.readAllBytes();
++        } catch (Throwable ignored) {
++            return null;
++        }
++    }
+     private static byte[] decryptLang(byte[] data) {
+         long k0 = -1985678460233510884L;
+         long k1 = -462824951903407251L;
+--- a/src/main/java/me/alpha432/oyvey/util/music/AlbumArtManager.java
++++ b/src/main/java/me/alpha432/oyvey/util/music/AlbumArtManager.java
+@@ -13,7 +13,6 @@
+ import java.awt.image.BufferedImage;
+ import java.io.ByteArrayInputStream;
+ import java.io.InputStream;
+-import java.lang.invoke.LambdaMetafactory;
+ import java.net.HttpURLConnection;
+ import java.net.URI;
+ import java.util.ArrayList;
+@@ -228,7 +227,7 @@
+     }
+ 
+     private void enqueueBatch(long songId, long detailId) {
+-        this.pending.computeIfAbsent((Long)Long.valueOf((long)songId), (Function<Long, Pending>)LambdaMetafactory.metafactory(null, null, null, (Ljava/lang/Object;)Ljava/lang/Object;, lambda$enqueueBatch$0(long java.lang.Long ), (Ljava/lang/Long;)Lme/alpha432/oyvey/util/music/AlbumArtManager$Pending;)((long)detailId)).lastSeen = System.currentTimeMillis();
++        this.pending.computeIfAbsent(songId, key -> new Pending(detailId)).lastSeen = System.currentTimeMillis();
+         this.scheduleFlush(200L);
+     }
+ 
+@@ -478,52 +477,24 @@
+     }
+ 
+     private static class_1011 tryDownload(String picUrl, boolean useParam) {
+-        block10: {
+-            class_1011 class_10112;
+-            block11: {
+-                Object url = picUrl;
+-                if (((String)url).startsWith("http://")) {
+-                    url = "https://" + ((String)url).substring("http://".length());
+-                }
+-                if (useParam && !((String)url).contains("param=")) {
+-                    url = (String)url + (((String)url).contains("?") ? "&" : "?") + "param=130y130";
+-                }
+-                HttpURLConnection conn = (HttpURLConnection)URI.create((String)url).toURL().openConnection();
+-                conn.setInstanceFollowRedirects(true);
+-                conn.setConnectTimeout(6000);
+-                conn.setReadTimeout(10000);
+-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko");
+-                conn.setRequestProperty("Accept", "image/jpeg, image/png");
+-                int code = conn.getResponseCode();
+-                if (code != 200) break block10;
+-                InputStream in = conn.getInputStream();
+-                try {
+-                    class_10112 = AlbumArtManager.decode(in.readAllBytes());
+-                    if (in == null) break block11;
+-                }
+-                catch (Throwable throwable) {
+-                    try {
+-                        if (in != null) {
+-                            try {
+-                                in.close();
+-                            }
+-                            catch (Throwable throwable2) {
+-                                throwable.addSuppressed(throwable2);
+-                            }
+-                        }
+-                        throw throwable;
+-                    }
+-                    catch (Throwable throwable3) {
+-                        // empty catch block
+-                    }
+-                }
+-                in.close();
+-            }
+-            return class_10112;
+-        }
+-        return null;
+-    }
+-
++        try {
++            String url = picUrl;
++            if (url.startsWith("http://")) url = "https://" + url.substring("http://".length());
++            if (useParam && !url.contains("param=")) url += (url.contains("?") ? "&" : "?") + "param=130y130";
++            HttpURLConnection conn = (HttpURLConnection)URI.create(url).toURL().openConnection();
++            conn.setInstanceFollowRedirects(true);
++            conn.setConnectTimeout(6000);
++            conn.setReadTimeout(10000);
++            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko");
++            conn.setRequestProperty("Accept", "image/jpeg, image/png");
++            if (conn.getResponseCode() != 200) return null;
++            try (InputStream in = conn.getInputStream()) {
++                return AlbumArtManager.decode(in.readAllBytes());
++            }
++        } catch (Throwable ignored) {
++            return null;
++        }
++    }
+     private static class_1011 decode(byte[] bytes) {
+         boolean png;
+         if (bytes == null || bytes.length < 8) {
+@@ -566,7 +537,7 @@
+         return image;
+     }
+ 
+-    private static /* synthetic */ Pending lambda$enqueueBatch$0(long detailId, Long key) {
++    private static /* synthetic */ Pending createPendingArt(long detailId, Long key) {
+         return new Pending(detailId);
+     }
+ 
+--- a/src/main/java/me/alpha432/oyvey/util/music/MusicPlayerService.java
++++ b/src/main/java/me/alpha432/oyvey/util/music/MusicPlayerService.java
+@@ -253,7 +253,7 @@
+         long sessionId = this.sessionCounter.incrementAndGet();
+         NeteaseSong songToPlay = song;
+         long startPosition = this.basePositionMs;
+-        this.currentTask = this.io.submit(() -> this.lambda$playFromInternal$0(sessionId, songToPlay, startPosition));
++        this.currentTask = this.io.submit(() -> this.playSession(sessionId, songToPlay, startPosition));
+     }
+ 
+     private void scheduleNextSong() {
+@@ -541,124 +541,96 @@
+      * Enabled unnecessary exception pruning
+      * Enabled aggressive exception aggregation
+      */
+-    private /* synthetic */ void lambda$playFromInternal$0(long sessionId, NeteaseSong songToPlay, long startPosition) {
+-        player = null;
+-        try {
+-            if (this.sessionCounter.get() != sessionId) {
+-                return;
+-            }
++    private void playSession(long sessionId, NeteaseSong songToPlay, long startPosition) {
++            Mp3JavaSoundPlayer player = null;
+             try {
+-                audioUri = this.sharedSource != null && songToPlay.equals(this.sharedSong) != false ? null : this.api.streamUrl(songToPlay);
+-            }
+-            catch (Throwable t) {
+-                this.playbackState = PlaybackState.ERROR;
+-                this.lastError = "Failed to resolve audio url: " + t.getMessage();
+-                this.scheduleNextOnError();
+-                var9_11 = this;
+-                synchronized (var9_11) {
+-                    if (this.currentPlayer == player && player != null) {
++                if (sessionCounter.get() != sessionId) return;
++
++                URI audioUri;
++                try {
++                    audioUri = sharedSource != null && songToPlay.equals(sharedSong) ? null : api.streamUrl(songToPlay);
++                } catch (Throwable t) {
++                    playbackState = PlaybackState.ERROR;
++                    lastError = "Failed to resolve audio url: " + t.getMessage();
++                    scheduleNextOnError();
++                    return;
++                }
++                try (InputStream in = audioUri == null ? openSharedAudio() : openStreamFollowRedirects(audioUri)) {
++                    if (sessionCounter.get() != sessionId) return;
++                    try {
++                        String lrc = api.lyric(songToPlay);
++                        if (sessionCounter.get() == sessionId) {
++                            lrcLines = LrcParser.parse(lrc);
++                        }
++                    } catch (Throwable ignored) {
++                        if (sessionCounter.get() == sessionId) {
++                            lrcLines = List.of();
++                        }
++                    }
++
++                    BufferedInputStream bin = new BufferedInputStream(in);
++                    if (!looksLikeMp3(bin)) {
++                        if (sessionCounter.get() == sessionId) {
++                            playbackState = PlaybackState.ERROR;
++                            lastError = "Stream is not MP3 (possibly VIP/blocked).";
++                            scheduleNextOnError();
++                        }
++                        return;
++                    }
++
++                    if (sessionCounter.get() != sessionId) return;
++
++                    playbackState = PlaybackState.PLAYING;
++                    long alignedPosition=sharedPosition!=null && songToPlay.equals(sharedSong)?Math.max(0,sharedPosition.getAsLong()):startPosition;
++                    sharedTarget=alignedPosition;
++                    player = new Mp3JavaSoundPlayer(bin, alignedPosition);
++
++                    synchronized (this) {
++                        if (sessionCounter.get() == sessionId) {
++                            currentPlayer = player;
++                        } else {
++                            player.close();
++                            return;
++                        }
++                    }
++
++                    player.setVolume01(volume01);
++                    player.play();
++                    if (sessionCounter.get() == sessionId) {
++                        synchronized (this) {
++                            basePositionMs = player.getPlayedMs();
++                            if(songToPlay.equals(sharedSong))sharedFinished=true;
++                            playbackState = PlaybackState.IDLE;
++                        }
++                        scheduleNextSong();
++                    }
++                }
++            } catch (Throwable t) {
++                if (sessionCounter.get() == sessionId) {
++                    synchronized (this) {
++                        playbackState = PlaybackState.ERROR;
++                        lastError = t.getClass().getSimpleName() +
++                                (t.getMessage() == null ? "" : (": " + t.getMessage()));
++                    }
++
++                    if (isVipOrBlockedError(t) || lastError.contains("403") || lastError.contains("404")) {
++                        System.out.println("[MusicPlayer] VIP/Error song skipped: " + songToPlay.name() + " - " + lastError);
++                        scheduleNextOnError();
++                    } else {
++                        scheduleNextSong();
++                    }
++                }
++            } finally {
++                synchronized (this) {
++                    if (currentPlayer == player && player != null) {
+                         player.stop();
+                         player.close();
+-                        this.currentPlayer = null;
++                        currentPlayer = null;
+                     }
+-                    this.currentTask = null;
+-                    return;
++                    currentTask = null;
+                 }
+             }
+-            in = audioUri == null ? this.openSharedAudio() : MusicPlayerService.openStreamFollowRedirects((URI)audioUri);
+-            try {
+-                block60: {
+-                    if (this.sessionCounter.get() != sessionId) {
+-                        return;
+-                    }
+-                    try {
+-                        lrc = this.api.lyric(songToPlay);
+-                        if (this.sessionCounter.get() == sessionId) {
+-                            this.lrcLines = LrcParser.parse(lrc);
+-                        }
+-                    }
+-                    catch (Throwable ignored) {
+-                        if (this.sessionCounter.get() != sessionId) break block60;
+-                        this.lrcLines = List.of();
+-                    }
+-                }
+-                bin = new BufferedInputStream(in);
+-                if (!MusicPlayerService.looksLikeMp3(bin)) {
+-                    if (this.sessionCounter.get() != sessionId) return;
+-                    this.playbackState = PlaybackState.ERROR;
+-                    this.lastError = "Stream is not MP3 (possibly VIP/blocked).";
+-                    this.scheduleNextOnError();
+-                    return;
+-                }
+-                if (this.sessionCounter.get() != sessionId) {
+-                    return;
+-                }
+-                this.playbackState = PlaybackState.PLAYING;
+-                this.sharedTarget = alignedPosition = this.sharedPosition != null && songToPlay.equals(this.sharedSong) != false ? Math.max(0L, this.sharedPosition.getAsLong()) : startPosition;
+-                player = new Mp3JavaSoundPlayer(bin, alignedPosition);
+-                var12_20 = this;
+-                synchronized (var12_20) {
+-                    if (this.sessionCounter.get() != sessionId) {
+-                        player.close();
+-                        return;
+-                    }
+-                    this.currentPlayer = player;
+-                }
+-                player.setVolume01(this.volume01);
+-                player.play();
+-                if (this.sessionCounter.get() != sessionId) return;
+-                var12_20 = this;
+-                synchronized (var12_20) {
+-                    this.basePositionMs = player.getPlayedMs();
+-                    if (songToPlay.equals(this.sharedSong)) {
+-                        this.sharedFinished = true;
+-                    }
+-                    this.playbackState = PlaybackState.IDLE;
+-                }
+-                this.scheduleNextSong();
+-                return;
+-            }
+-            finally {
+-                if (in != null) {
+-                    in.close();
+-                }
+-            }
+-        }
+-        catch (Throwable t) {
+-            if (this.sessionCounter.get() != sessionId) return;
+-            var8_10 = this;
+-            synchronized (var8_10) {
+-                this.playbackState = PlaybackState.ERROR;
+-                this.lastError = t.getClass().getSimpleName() + (String)(t.getMessage() == null ? "" : ": " + t.getMessage());
+-                ** if (this.isVipOrBlockedError((Throwable)t) || this.lastError.contains((CharSequence)"403") || this.lastError.contains((CharSequence)"404")) goto lbl75
+-            }
+-lbl-1000:
+-            // 1 sources
+-
+-            {
+-                this.scheduleNextSong();
+-                return;
+-            }
+-lbl75:
+-            // 1 sources
+-
+-            System.out.println("[MusicPlayer] VIP/Error song skipped: " + songToPlay.name() + " - " + this.lastError);
+-            this.scheduleNextOnError();
+-            return;
+-        }
+-        finally {
+-            var7_5 = this;
+-            synchronized (var7_5) {
+-                if (this.currentPlayer == player && player != null) {
+-                    player.stop();
+-                    player.close();
+-                    this.currentPlayer = null;
+-                }
+-                this.currentTask = null;
+-            }
+-        }
+-    }
+-
++    }
+     public static enum PlaybackState {
+         IDLE,
+         LOADING,
+--- a/src/main/java/me/alpha432/oyvey/util/music/NeteaseApiClient.java
++++ b/src/main/java/me/alpha432/oyvey/util/music/NeteaseApiClient.java
+@@ -275,8 +275,8 @@
+             return out;
+         }
+         for (JsonElement el : songs) {
+-            JsonObject alb;
+-            JsonArray arr;
++            
++            
+             if (!el.isJsonObject()) continue;
+             JsonObject s = el.getAsJsonObject();
+             long id = s.has("id") ? s.get("id").getAsLong() : -1L;
+@@ -288,7 +288,7 @@
+                 duration = s.get("dt").getAsLong();
+             }
+             StringBuilder artists = new StringBuilder();
+-            Object object = s.has("artists") ? s.getAsJsonArray("artists") : (arr = s.has("ar") ? s.getAsJsonArray("ar") : null);
++            JsonArray arr = s.has("artists") ? s.getAsJsonArray("artists") : (s.has("ar") ? s.getAsJsonArray("ar") : null);
+             if (arr != null) {
+                 for (JsonElement ael : arr) {
+                     String an;
+@@ -300,7 +300,7 @@
+                 }
+             }
+             String picUrl = null;
+-            JsonObject jsonObject = s.has("album") && s.get("album").isJsonObject() ? s.getAsJsonObject("album") : (alb = s.has("al") && s.get("al").isJsonObject() ? s.getAsJsonObject("al") : null);
++            JsonObject alb = s.has("album") && s.get("album").isJsonObject() ? s.getAsJsonObject("album") : (s.has("al") && s.get("al").isJsonObject() ? s.getAsJsonObject("al") : null);
+             if (alb != null && alb.has("picUrl") && !alb.get("picUrl").isJsonNull()) {
+                 picUrl = alb.get("picUrl").getAsString();
+             }
+--- a/src/main/java/me/alpha432/oyvey/util/render/CaptureMark.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/CaptureMark.java
+@@ -97,51 +97,20 @@
+     }
+ 
+     private static float[] getRainbowColor(float hue) {
+-        float g;
+-        float r;
+         float h = hue * 6.0f;
+         int i = (int)h;
+-        float f = h - (float)i;
++        float f = h - i;
+         float q = 1.0f - f;
+-        return new float[]{r, g, switch (i % 6) {
+-            case 0 -> {
+-                r = 1.0f;
+-                g = f;
+-                yield 0.0f;
+-            }
+-            case 1 -> {
+-                r = q;
+-                g = 1.0f;
+-                yield 0.0f;
+-            }
+-            case 2 -> {
+-                r = 0.0f;
+-                g = 1.0f;
+-                yield f;
+-            }
+-            case 3 -> {
+-                r = 0.0f;
+-                g = q;
+-                yield 1.0f;
+-            }
+-            case 4 -> {
+-                r = f;
+-                g = 0.0f;
+-                yield 1.0f;
+-            }
+-            case 5 -> {
+-                r = 1.0f;
+-                g = 0.0f;
+-                yield q;
+-            }
+-            default -> {
+-                r = 1.0f;
+-                g = 0.0f;
+-                yield 0.0f;
+-            }
+-        }};
++        return switch (i % 6) {
++            case 0 -> new float[]{1.0f, f, 0.0f};
++            case 1 -> new float[]{q, 1.0f, 0.0f};
++            case 2 -> new float[]{0.0f, 1.0f, f};
++            case 3 -> new float[]{0.0f, q, 1.0f};
++            case 4 -> new float[]{f, 0.0f, 1.0f};
++            case 5 -> new float[]{1.0f, 0.0f, q};
++            default -> new float[]{1.0f, 0.0f, 0.0f};
++        };
+     }
+-
+     static {
+         espSpeed = 1.0f;
+     }
+--- a/src/main/java/me/alpha432/oyvey/util/render/shader/EntityShaderSource.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/shader/EntityShaderSource.java
+@@ -30,7 +30,7 @@
+         source = source.replace("for (int y = -quality; y < quality + 1; y++)", "for (int y = -quality; y < quality + 1; y += sampleStep)");
+         StringBuilder optimized = new StringBuilder(source.length() + 256);
+         for (String string : source.split("\\R", -1)) {
+-            void var6_6;
++            String line = string;
+             int semicolon;
+             String trimmed = string.trim();
+             if (string.contains("vec2 offset = vec2(x, y);") && !trimmed.startsWith("//")) {
+@@ -39,10 +39,10 @@
+                 continue;
+             }
+             if (string.contains("alphaOutline +=") && !trimmed.startsWith("//") && (semicolon = string.indexOf(59)) >= 0) {
+-                String string3 = string.substring(0, semicolon) + " * sampleWeight" + string.substring(semicolon);
+-                string3 = string3 + "\n                if (alphaOutline >= 1.0) { x = quality; break; }";
++                line = string.substring(0, semicolon) + " * sampleWeight" + string.substring(semicolon);
++                line = line + "\n                if (alphaOutline >= 1.0) { x = quality; break; }";
+             }
+-            optimized.append((String)var6_6).append('\n');
++            optimized.append(line).append('\n');
+         }
+         return optimized.toString();
+     }
+--- a/src/main/java/me/alpha432/oyvey/util/render/shader/ShaderProgram.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/shader/ShaderProgram.java
+@@ -120,36 +120,16 @@
+     }
+ 
+     private static String read(String path) {
+-        String string;
+-        block8: {
+-            class_2960 identifier = class_2960.method_60655((String)"lalahack", (String)("shaders/earthhack/" + path));
+-            InputStream stream = ((class_3298)class_310.method_1551().method_1478().method_14486(identifier).orElseThrow(() -> new IllegalStateException("Missing shader resource " + String.valueOf(identifier)))).method_14482();
+-            try {
+-                String source = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+-                source = source.startsWith("\ufeff") ? source.substring(1) : source;
+-                source = EntityShaderSource.optimizeOutlineSampling(path, source);
+-                String string2 = string = !"glow.fsh".equals(path) && source.contains("uniform int quality;") ? EntityShaderSource.skipEmptyTiles(source) : source;
+-                if (stream == null) break block8;
+-            }
+-            catch (Throwable throwable) {
+-                try {
+-                    if (stream != null) {
+-                        try {
+-                            stream.close();
+-                        }
+-                        catch (Throwable throwable2) {
+-                            throwable.addSuppressed(throwable2);
+-                        }
+-                    }
+-                    throw throwable;
+-                }
+-                catch (IOException exception) {
+-                    throw new IllegalStateException("Unable to read shader resource " + String.valueOf(identifier), exception);
+-                }
+-            }
+-            stream.close();
++        class_2960 identifier = class_2960.method_60655("lalahack", "shaders/earthhack/" + path);
++        try (InputStream stream = class_310.method_1551().method_1478().method_14486(identifier)
++                .orElseThrow(() -> new IllegalStateException("Missing shader resource " + identifier)).method_14482()) {
++            String source = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
++            source = source.startsWith("\ufeff") ? source.substring(1) : source;
++            source = EntityShaderSource.optimizeOutlineSampling(path, source);
++            return !"glow.fsh".equals(path) && source.contains("uniform int quality;")
++                    ? EntityShaderSource.skipEmptyTiles(source) : source;
++        } catch (IOException exception) {
++            throw new IllegalStateException("Unable to read shader resource " + identifier, exception);
+         }
+-        return string;
+     }
+ }
+-
+--- a/src/main/java/me/alpha432/oyvey/util/render/sky/IrisSkyRenderer.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/sky/IrisSkyRenderer.java
+@@ -13,6 +13,12 @@
+ import me.alpha432.oyvey.util.render.sky.SkyGL;
+ import me.alpha432.oyvey.util.render.sky.SkyRenderState;
+ import net.minecraft.class_6367;
++import net.minecraft.class_310;
++import net.minecraft.class_10865;
++import net.minecraft.class_10868;
++import com.mojang.blaze3d.opengl.GlStateManager;
++import com.mojang.blaze3d.systems.RenderSystem;
++import static org.lwjgl.opengl.GL30C.*;
+ import org.joml.Matrix4f;
+ 
+ public final class IrisSkyRenderer
+@@ -30,30 +36,47 @@
+         }
+     }
+ 
+-    /*
+-     * Exception decompiling
+-     */
+     public boolean renderCube(Matrix4f view, Runnable draw) {
+-        /*
+-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
+-         * 
+-         * org.benf.cfr.reader.util.ConfusedCFRException: Started 3 blocks at once
+-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.getStartingBlocks(Op04StructuredStatement.java:412)
+-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.buildNestedBlocks(Op04StructuredStatement.java:487)
+-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op03SimpleStatement.createInitialStructuredBlock(Op03SimpleStatement.java:736)
+-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:850)
+-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
+-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
+-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
+-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
+-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
+-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
+-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
+-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
+-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
+-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
+-         */
+-        throw new IllegalStateException("Decompilation failed");
++        var main = class_310.method_1551().method_1522();
++        var oldColor = RenderSystem.outputColorTextureOverride;
++        var oldDepth = RenderSystem.outputDepthTextureOverride;
++        var modelView = RenderSystem.getModelViewStack();
++        modelView.pushMatrix();
++        try (SkyRenderState state = new SkyRenderState();
++             var ignored = IrisHandShaderCompat.pauseShaderOverrides()) {
++            if (IrisHandShaderCompat.isShadowPass()) return true;
++            if (skyTarget == null) skyTarget = new class_6367("lalahack iris sky", main.field_1482, main.field_1481, true);
++            else if (skyTarget.field_1482 != main.field_1482 || skyTarget.field_1481 != main.field_1481) skyTarget.method_1234(main.field_1482, main.field_1481);
++            RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(
++                    skyTarget.method_30277(), 0, skyTarget.method_30278(), 1.0);
++            RenderSystem.outputColorTextureOverride = skyTarget.method_71639();
++            RenderSystem.outputDepthTextureOverride = skyTarget.method_71640();
++            modelView.set(view).setTranslation(0, 0, 0);
++            draw.run();
++
++            if (!IrisHandShaderCompat.bindWorldTarget()) return false;
++            if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
++                throw new IllegalStateException("Incomplete Iris sky destination");
++            }
++            int destination = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
++            var color = (class_10868) skyTarget.method_30277();
++            var depth = (class_10868) skyTarget.method_30278();
++            int source = color.method_68426(((class_10865) RenderSystem.getDevice()).method_68401(), depth);
++            GlStateManager._glBindFramebuffer(GL_DRAW_FRAMEBUFFER, destination);
++            GlStateManager._glBindFramebuffer(GL_READ_FRAMEBUFFER, source);
++            SkyGL.disableScissor();
++            glBlitFramebuffer(0, 0, main.field_1482, main.field_1481, 0, 0, main.field_1482, main.field_1481,
++                    GL_COLOR_BUFFER_BIT, GL_NEAREST);
++            failureLogged = false;
++            return true;
++        } catch (ReflectiveOperationException | RuntimeException exception) {
++            report(exception);
++            return false;
++        } finally {
++            RenderSystem.outputColorTextureOverride = oldColor;
++            RenderSystem.outputDepthTextureOverride = oldDepth;
++            modelView.popMatrix();
++        }
+     }
+ 
+     /*
+--- a/src/main/java/me/alpha432/oyvey/util/render/state/FontRunRenderState.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/state/FontRunRenderState.java
+@@ -13,8 +13,6 @@
+ package me.alpha432.oyvey.util.render.state;
+ 
+ import com.mojang.blaze3d.pipeline.RenderPipeline;
+-import java.lang.invoke.MethodHandle;
+-import java.lang.runtime.ObjectMethods;
+ import java.util.function.Consumer;
+ import net.minecraft.class_10799;
+ import net.minecraft.class_11231;
+@@ -23,14 +21,8 @@
+ import net.minecraft.class_8030;
+ import org.jetbrains.annotations.Nullable;
+ 
+-public final class FontRunRenderState
+-extends Record
++public record FontRunRenderState(class_11231 textureSetup, class_8030 scissorArea, class_8030 bounds, Consumer<class_4588> vertices)
+ implements class_11244 {
+-    private final class_11231 textureSetup;
+-    @Nullable
+-    private final class_8030 scissorArea;
+-    private final class_8030 bounds;
+-    private final Consumer<class_4588> vertices;
+ 
+     public FontRunRenderState(class_11231 textureSetup, @Nullable class_8030 scissorArea, class_8030 bounds, Consumer<class_4588> vertices) {
+         this.textureSetup = textureSetup;
+@@ -47,20 +39,8 @@
+         this.vertices.accept(consumer);
+     }
+ 
+-    @Override
+-    public final String toString() {
+-        return ObjectMethods.bootstrap("toString", new MethodHandle[]{FontRunRenderState.class, "textureSetup;scissorArea;bounds;vertices", "textureSetup", "scissorArea", "bounds", "vertices"}, this);
+-    }
+ 
+-    @Override
+-    public final int hashCode() {
+-        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{FontRunRenderState.class, "textureSetup;scissorArea;bounds;vertices", "textureSetup", "scissorArea", "bounds", "vertices"}, this);
+-    }
+ 
+-    @Override
+-    public final boolean equals(Object o) {
+-        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{FontRunRenderState.class, "textureSetup;scissorArea;bounds;vertices", "textureSetup", "scissorArea", "bounds", "vertices"}, this, o);
+-    }
+ 
+     public class_11231 comp_4056() {
+         return this.textureSetup;
+--- a/src/main/java/me/alpha432/oyvey/util/render/state/RectRenderState.java
++++ b/src/main/java/me/alpha432/oyvey/util/render/state/RectRenderState.java
+@@ -14,8 +14,6 @@
+ package me.alpha432.oyvey.util.render.state;
+ 
+ import com.mojang.blaze3d.pipeline.RenderPipeline;
+-import java.lang.invoke.MethodHandle;
+-import java.lang.runtime.ObjectMethods;
+ import net.minecraft.class_11231;
+ import net.minecraft.class_11244;
+ import net.minecraft.class_4588;
+@@ -24,24 +22,8 @@
+ import org.joml.Matrix3x2f;
+ import org.joml.Matrix3x2fc;
+ 
+-public final class RectRenderState
+-extends Record
++public record RectRenderState(RenderPipeline pipeline, class_11231 textureSetup, Matrix3x2f pose, int x0, int y0, int x1, int y1, int topLeft, int bottomLeft, int bottomRight, int topRight, class_8030 scissorArea, class_8030 bounds)
+ implements class_11244 {
+-    private final RenderPipeline pipeline;
+-    private final class_11231 textureSetup;
+-    private final Matrix3x2f pose;
+-    private final int x0;
+-    private final int y0;
+-    private final int x1;
+-    private final int y1;
+-    private final int topLeft;
+-    private final int bottomLeft;
+-    private final int bottomRight;
+-    private final int topRight;
+-    @Nullable
+-    private final class_8030 scissorArea;
+-    @Nullable
+-    private final class_8030 bounds;
+ 
+     public RectRenderState(RenderPipeline renderPipeline, class_11231 textureSetup, Matrix3x2f matrix3x2f, int x0, int y0, int x1, int y1, int topLeft, int bottomLeft, int bottomRight, int topRight, @Nullable class_8030 screenRectangle) {
+         this(renderPipeline, textureSetup, matrix3x2f, x0, y0, x1, y1, topLeft, bottomLeft, bottomRight, topRight, screenRectangle, RectRenderState.getBounds(x0, y0, x1, y1, matrix3x2f, screenRectangle));
+@@ -76,20 +58,8 @@
+         return screenRectangle != null ? screenRectangle.method_49701(screenRectangle2) : screenRectangle2;
+     }
+ 
+-    @Override
+-    public final String toString() {
+-        return ObjectMethods.bootstrap("toString", new MethodHandle[]{RectRenderState.class, "pipeline;textureSetup;pose;x0;y0;x1;y1;topLeft;bottomLeft;bottomRight;topRight;scissorArea;bounds", "pipeline", "textureSetup", "pose", "x0", "y0", "x1", "y1", "topLeft", "bottomLeft", "bottomRight", "topRight", "scissorArea", "bounds"}, this);
+-    }
+ 
+-    @Override
+-    public final int hashCode() {
+-        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{RectRenderState.class, "pipeline;textureSetup;pose;x0;y0;x1;y1;topLeft;bottomLeft;bottomRight;topRight;scissorArea;bounds", "pipeline", "textureSetup", "pose", "x0", "y0", "x1", "y1", "topLeft", "bottomLeft", "bottomRight", "topRight", "scissorArea", "bounds"}, this);
+-    }
+ 
+-    @Override
+-    public final boolean equals(Object o) {
+-        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{RectRenderState.class, "pipeline;textureSetup;pose;x0;y0;x1;y1;topLeft;bottomLeft;bottomRight;topRight;scissorArea;bounds", "pipeline", "textureSetup", "pose", "x0", "y0", "x1", "y1", "topLeft", "bottomLeft", "bottomRight", "topRight", "scissorArea", "bounds"}, this, o);
+-    }
+ 
+     public RenderPipeline comp_4055() {
+         return this.pipeline;
+--- a/src/main/java/mixin/entity/MixinAbstractClientPlayerSkin.java
++++ b/src/main/java/mixin/entity/MixinAbstractClientPlayerSkin.java
+@@ -28,13 +28,13 @@
+     @Inject(method={"method_52814"}, at={@At(value="RETURN")}, cancellable=true)
+     private void lalahack$skin(CallbackInfoReturnable<class_8685> cir) {
+         SkinModule skin = SkinModule.getInstance();
+-        if (skin == null || !skin.isEnabled() || class_310.method_1551().field_1724 != this) {
++        if (skin == null || !skin.isEnabled() || class_310.method_1551().field_1724 != (Object)this) {
+             return;
+         }
+         class_8685 original = (class_8685)cir.getReturnValue();
+         boolean useSkin = skin.hasSkin() && skin.isSkinRegistered();
+         boolean useCape = skin.hasCape();
+-        cir.setReturnValue((Object)new class_8685(useSkin ? skin.getSkinTexture() : original.comp_1626(), useCape ? skin.getCapeTexture() : original.comp_1627(), useCape ? skin.getCapeTexture() : original.comp_1628(), useSkin ? skin.getModel() : original.comp_1629(), original.comp_1630()));
++        cir.setReturnValue(new class_8685(useSkin ? skin.getSkinTexture() : original.comp_1626(), useCape ? skin.getCapeTexture() : original.comp_1627(), useCape ? skin.getCapeTexture() : original.comp_1628(), useSkin ? skin.getModel() : original.comp_1629(), original.comp_1630()));
+     }
+ }
+ 
+--- a/src/main/java/mixin/entity/MixinClientPlayerEntity.java
++++ b/src/main/java/mixin/entity/MixinClientPlayerEntity.java
+@@ -33,9 +33,9 @@
+ public class MixinClientPlayerEntity {
+     @Inject(method={"method_76762"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$ghostHandEntity(float partialTick, class_1297 cameraEntity, CallbackInfoReturnable<class_239> cir) {
+-        class_239 result = PlayerHandler.handleGhostHandRaycast((class_746)this, cameraEntity, partialTick);
++        class_239 result = PlayerHandler.handleGhostHandRaycast((class_746)(Object)this, cameraEntity, partialTick);
+         if (result != null) {
+-            cir.setReturnValue((Object)result);
++            cir.setReturnValue(result);
+         }
+     }
+ 
+@@ -48,22 +48,22 @@
+ 
+     @Inject(method={"method_75410"}, at={@At(value="RETURN")}, cancellable=true)
+     private void lalahack$noSlowMultiplier(CallbackInfoReturnable<Float> cir) {
+-        cir.setReturnValue((Object)Float.valueOf(PlayerHandler.handleNoSlowMultiplier((class_746)this, ((Float)cir.getReturnValue()).floatValue())));
++        cir.setReturnValue(Float.valueOf(PlayerHandler.handleNoSlowMultiplier((class_746)(Object)this, ((Float)cir.getReturnValue()).floatValue())));
+     }
+ 
+     @Inject(method={"method_75409"}, at={@At(value="RETURN")}, cancellable=true)
+     private void lalahack$noSlowFlag(CallbackInfoReturnable<Boolean> cir) {
+-        cir.setReturnValue((Object)PlayerHandler.handleNoSlowFlag((class_746)this, (Boolean)cir.getReturnValue()));
++        cir.setReturnValue(PlayerHandler.handleNoSlowFlag((class_746)(Object)this, (Boolean)cir.getReturnValue()));
+     }
+ 
+     @ModifyVariable(method={"method_67270"}, at=@At(value="HEAD"), argsOnly=true)
+     private class_241 lalahack$noSlowSneak(class_241 input) {
+-        return PlayerHandler.handleNoSlowSneak((class_746)this, input);
++        return PlayerHandler.handleNoSlowSneak((class_746)(Object)this, input);
+     }
+ 
+     @Inject(method={"method_5773"}, at={@At(value="HEAD")})
+     private void tickPreHook(CallbackInfo ci) {
+-        PlayerHandler.handleTickPre((class_746)this);
++        PlayerHandler.handleTickPre((class_746)(Object)this);
+     }
+ 
+     @Inject(method={"method_5773"}, at={@At(value="TAIL")})
+@@ -73,12 +73,12 @@
+ 
+     @Inject(method={"method_3136"}, at={@At(value="HEAD")})
+     private void sendPositionPreHook(CallbackInfo ci) {
+-        PlayerHandler.handleSendPositionPre((class_746)this);
++        PlayerHandler.handleSendPositionPre((class_746)(Object)this);
+     }
+ 
+     @Inject(method={"method_3136"}, at={@At(value="TAIL")})
+     private void sendPositionPostHook(CallbackInfo ci) {
+-        PlayerHandler.handleSendPositionPost((class_746)this);
++        PlayerHandler.handleSendPositionPost((class_746)(Object)this);
+     }
+ }
+ 
+--- a/src/main/java/mixin/entity/MixinEntityGhostHand.java
++++ b/src/main/java/mixin/entity/MixinEntityGhostHand.java
+@@ -35,14 +35,14 @@
+         if (!GhostHandModule.ignoresBlocks()) {
+             return;
+         }
+-        class_1297 entity = (class_1297)this;
++        class_1297 entity = (class_1297)(Object)this;
+         if (entity != class_310.method_1551().method_1560()) {
+             return;
+         }
+         class_243 from = entity.method_5836(partialTick);
+         class_243 look = entity.method_5828(partialTick);
+         class_243 to = from.method_1031(look.field_1352 * range, look.field_1351 * range, look.field_1350 * range);
+-        cir.setReturnValue((Object)entity.method_73183().method_17742((class_3959)new GhostHandClipContext(from, to, includeFluids, entity)));
++        cir.setReturnValue(entity.method_73183().method_17742((class_3959)new GhostHandClipContext(from, to, includeFluids, entity)));
+     }
+ }
+ 
+--- a/src/main/java/mixin/entity/MixinEntityPush.java
++++ b/src/main/java/mixin/entity/MixinEntityPush.java
+@@ -29,19 +29,19 @@
+ public class MixinEntityPush {
+     @Inject(method={"method_5762(DDD)V"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$cancelEntityMomentum(double x, double y, double z, CallbackInfo ci) {
+-        if (this instanceof class_746 && NoPushModule.isActive()) {
++        if ((Object)this instanceof class_746 && NoPushModule.isActive()) {
+             ci.cancel();
+         }
+     }
+ 
+     @Inject(method={"method_5810"}, at={@At(value="RETURN")}, cancellable=true)
+     private void lalahack$pushEvent(CallbackInfoReturnable<Boolean> cir) {
+-        if (!((Boolean)cir.getReturnValue()).booleanValue() || !(this instanceof class_746)) {
++        if (!((Boolean)cir.getReturnValue()).booleanValue() || !((Object)this instanceof class_746)) {
+             return;
+         }
+         PushEvent event = new PushEvent();
+         if (Util.EVENT_BUS.post(event) || event.isCancelled()) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+         }
+     }
+ }
+--- a/src/main/java/mixin/entity/MixinFireworkRocketEntity.java
++++ b/src/main/java/mixin/entity/MixinFireworkRocketEntity.java
+@@ -49,7 +49,7 @@
+         if (mc.field_1687 == null) {
+             return;
+         }
+-        class_1671 rocketEntity = (class_1671)this;
++        class_1671 rocketEntity = (class_1671)(Object)this;
+         RemoveFireworkEvent removeFireworkEvent = new RemoveFireworkEvent(rocketEntity);
+         Util.EVENT_BUS.post(removeFireworkEvent);
+         if (removeFireworkEvent.isCancelled()) {
+--- a/src/main/java/mixin/entity/MixinLivingEntity.java
++++ b/src/main/java/mixin/entity/MixinLivingEntity.java
+@@ -40,7 +40,7 @@
+     private void lalahack$noEffect(class_6880<class_1291> effect, CallbackInfoReturnable<Boolean> cir) {
+         Boolean result = PlayerHandler.handleHasEffect(this, effect);
+         if (result != null) {
+-            cir.setReturnValue((Object)result);
++            cir.setReturnValue(result);
+         }
+     }
+ 
+@@ -48,7 +48,7 @@
+     private void lalahack$elytraFlyNoAnimationTicks(CallbackInfoReturnable<Integer> cir) {
+         Integer result = PlayerHandler.handleElytraFlyNoAnimationTicks(this);
+         if (result != null) {
+-            cir.setReturnValue((Object)result);
++            cir.setReturnValue(result);
+         }
+     }
+ 
+@@ -56,7 +56,7 @@
+     private void lalahack$elytraFlyNoAnimationDimensions(class_4050 pose, CallbackInfoReturnable<class_4048> cir) {
+         class_4048 result = PlayerHandler.handleElytraFlyNoAnimationDimensions(this);
+         if (result != null) {
+-            cir.setReturnValue((Object)result);
++            cir.setReturnValue(result);
+         }
+     }
+ 
+--- a/src/main/java/mixin/entity/MixinLivingEntityViewModel.java
++++ b/src/main/java/mixin/entity/MixinLivingEntityViewModel.java
+@@ -25,7 +25,7 @@
+     private void lalahack$swingDuration(CallbackInfoReturnable<Integer> cir) {
+         ViewModelModule module = ViewModelModule.getInstance();
+         if (module != null && module.isEnabled() && module.slowAnimation.getValue().booleanValue()) {
+-            cir.setReturnValue((Object)module.slowAnimationVal.getValue());
++            cir.setReturnValue(module.slowAnimationVal.getValue());
+         }
+     }
+ }
+--- a/src/main/java/mixin/entity/MixinPlayer.java
++++ b/src/main/java/mixin/entity/MixinPlayer.java
+@@ -31,24 +31,24 @@
+     @Inject(method={"method_55754"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$reachBlockRange(CallbackInfoReturnable<Double> cir) {
+         ReachModule module = ReachModule.getInstance();
+-        if (this instanceof class_746 && module != null && module.isEnabled()) {
+-            cir.setReturnValue((Object)module.blockRange.getValue());
++        if ((Object)this instanceof class_746 && module != null && module.isEnabled()) {
++            cir.setReturnValue(module.blockRange.getValue());
+         }
+     }
+ 
+     @Inject(method={"method_55755"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$reachEntityRange(CallbackInfoReturnable<Double> cir) {
+         ReachModule module = ReachModule.getInstance();
+-        if (this instanceof class_746 && module != null && module.isEnabled()) {
+-            cir.setReturnValue((Object)module.entityRange.getValue());
++        if ((Object)this instanceof class_746 && module != null && module.isEnabled()) {
++            cir.setReturnValue(module.entityRange.getValue());
+         }
+     }
+ 
+     @Inject(method={"method_6091"}, at={@At(value="HEAD")})
+     private void lalahack$syncTravelPre(class_243 travelVector, CallbackInfo ci) {
+         MixinPlayer mixinPlayer = this;
+-        if (mixinPlayer instanceof class_746) {
+-            class_746 player = (class_746)mixinPlayer;
++        if ((Object)mixinPlayer instanceof class_746) {
++            class_746 player = (class_746)(Object)mixinPlayer;
+             if (OyVey.rotationManager != null) {
+                 OyVey.rotationManager.pushMoveFixRotation(player);
+             }
+@@ -58,8 +58,8 @@
+     @Inject(method={"method_6091"}, at={@At(value="TAIL")})
+     private void lalahack$syncTravelPost(class_243 travelVector, CallbackInfo ci) {
+         MixinPlayer mixinPlayer = this;
+-        if (mixinPlayer instanceof class_746) {
+-            class_746 player = (class_746)mixinPlayer;
++        if ((Object)mixinPlayer instanceof class_746) {
++            class_746 player = (class_746)(Object)mixinPlayer;
+             if (OyVey.rotationManager != null) {
+                 OyVey.rotationManager.popMoveFixRotation(player);
+             }
+--- a/src/main/java/mixin/input/MixinClientInput.java
++++ b/src/main/java/mixin/input/MixinClientInput.java
+@@ -35,7 +35,7 @@
+         float sine = (float)Math.sin(yawDelta);
+         float strafe = original.field_1343;
+         float forward = original.field_1342;
+-        cir.setReturnValue((Object)new class_241((float)Math.round(strafe * cosine - forward * sine), (float)Math.round(forward * cosine + strafe * sine)));
++        cir.setReturnValue(new class_241((float)Math.round(strafe * cosine - forward * sine), (float)Math.round(forward * cosine + strafe * sine)));
+     }
+ }
+ 
+--- a/src/main/java/mixin/network/MixinClientPacketListenerNoPacket.java
++++ b/src/main/java/mixin/network/MixinClientPacketListenerNoPacket.java
+@@ -69,7 +69,7 @@
+         }
+         float serverYaw = NoPacketModule.applyServerYaw() ? applied.comp_3150() : savedYaw;
+         float serverPitch = NoPacketModule.applyServerYaw() ? applied.comp_3151() : savedPitch;
+-        class_634 listener = (class_634)this;
++        class_634 listener = (class_634)(Object)this;
+         listener.method_48296().method_10743((class_2596)new class_2793(packet.comp_3133()));
+         listener.method_48296().method_10743((class_2596)new class_2828.class_2830(player.method_23317(), player.method_23318(), player.method_23321(), serverYaw, serverPitch, false, false));
+     }
+--- a/src/main/java/mixin/network/MixinClientPacketListenerPrediction.java
++++ b/src/main/java/mixin/network/MixinClientPacketListenerPrediction.java
+@@ -56,7 +56,7 @@
+         if (this.field_3699 == null || !packet.method_22826()) {
+             return;
+         }
+-        class_1297 entity = packet.method_11645((class_1937)this.field_3699);
++        class_1297 entity = packet.method_11645((class_1937)(Object)this.field_3699);
+         if (!(entity instanceof class_745)) {
+             return;
+         }
+--- a/src/main/java/mixin/player/MixinMultiPlayerGameMode.java
++++ b/src/main/java/mixin/player/MixinMultiPlayerGameMode.java
+@@ -44,7 +44,7 @@
+     @Inject(method={"method_2910"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$speedMineStartDestroyBlock(class_2338 pos, class_2350 direction, CallbackInfoReturnable<Boolean> cir) {
+         if (SpeedMineModule.handleManualAttack(pos, direction)) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+         }
+     }
+ 
+--- a/src/main/java/mixin/render/MixinCamera.java
++++ b/src/main/java/mixin/render/MixinCamera.java
+@@ -29,7 +29,7 @@
+     private void lalahack$clipDistance(float maxDistance, CallbackInfoReturnable<Float> cir) {
+         CameraModule module = CameraModule.getInstance();
+         if (module != null && module.isCameraClipOn()) {
+-            cir.setReturnValue((Object)Float.valueOf(module.clipDistance.getValue().floatValue()));
++            cir.setReturnValue(Float.valueOf(module.clipDistance.getValue().floatValue()));
+         }
+     }
+ 
+--- a/src/main/java/mixin/render/MixinChatComponent.java
++++ b/src/main/java/mixin/render/MixinChatComponent.java
+@@ -91,7 +91,7 @@
+     private void lalahack$protectForEachLine(@Coerce Object alphaCalculator, @Coerce Object lineConsumer, CallbackInfoReturnable<Integer> cir) {
+         if (this.field_2064 == null || this.field_2064.isEmpty()) {
+             this.field_2066 = 0;
+-            cir.setReturnValue((Object)0);
++            cir.setReturnValue(0);
+             return;
+         }
+         int maxScroll = Math.max(0, this.field_2064.size() - this.method_1813());
+--- a/src/main/java/mixin/render/MixinEndCrystalModel.java
++++ b/src/main/java/mixin/render/MixinEndCrystalModel.java
+@@ -62,7 +62,7 @@
+         if (module == null || !module.isEnabled() || !module.isCrystalState(state)) {
+             return;
+         }
+-        class_9946 model = (class_9946)this;
++        class_9946 model = (class_9946)(Object)this;
+         boolean showBase = module.renderBase.getValue() != false && state.field_53311;
+         model.field_52899.field_37938 = bScale = showBase ? Math.max(0.01f, module.baseScale.getValue().floatValue()) : 1.0E-5f;
+         model.field_52899.field_37939 = bScale;
+--- a/src/main/java/mixin/render/MixinEntityRenderer.java
++++ b/src/main/java/mixin/render/MixinEntityRenderer.java
+@@ -77,7 +77,7 @@
+     private void lalahack$noEntityTypes(class_1297 entity, class_4604 frustum, double x, double y, double z, CallbackInfoReturnable<Boolean> cir) {
+         boolean hide;
+         if (entity instanceof class_1511 && AutoCrystalModule.isHiddenCrystal(entity.method_5628())) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+             return;
+         }
+         NoRenderModule module = NoRenderModule.getInstance();
+@@ -86,7 +86,7 @@
+         }
+         boolean bl = hide = module.potions.getValue() != false && entity instanceof class_1686 || module.xp.getValue() != false && entity instanceof class_1683 || module.arrows.getValue() != false && entity instanceof class_1665 || module.eggs.getValue() != false && entity instanceof class_1681 || module.items.getValue() != false && entity instanceof class_1542;
+         if (hide) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+         }
+     }
+ }
+--- a/src/main/java/mixin/render/MixinEnvironmentAttributeProbe.java
++++ b/src/main/java/mixin/render/MixinEnvironmentAttributeProbe.java
+@@ -29,9 +29,9 @@
+     private void lalahack$ambience(class_12197 attribute, float partialTick, CallbackInfoReturnable<Object> cir) {
+         AmbienceModule module = AmbienceModule.INSTANCE;
+         if (module != null && module.isEnabled() && attribute == class_12206.field_63742 && module.fog.getValue().booleanValue()) {
+-            cir.setReturnValue((Object)module.color(module.fogColor.getValue()));
++            cir.setReturnValue(module.color(module.fogColor.getValue()));
+         } else if (module != null && module.isEnabled() && attribute == class_12206.field_63746 && module.sky.getValue().booleanValue()) {
+-            cir.setReturnValue((Object)module.color(module.skyColor.getValue()));
++            cir.setReturnValue(module.color(module.skyColor.getValue()));
+         }
+     }
+ }
+--- a/src/main/java/mixin/render/MixinGameRendererCamera.java
++++ b/src/main/java/mixin/render/MixinGameRendererCamera.java
+@@ -40,7 +40,7 @@
+         if (module == null || !module.isFovOn()) {
+             return;
+         }
+-        cir.setReturnValue((Object)Float.valueOf((changingFov ? module.fovValue : module.itemFov).getValue().floatValue()));
++        cir.setReturnValue(Float.valueOf((changingFov ? module.fovValue : module.itemFov).getValue().floatValue()));
+     }
+ 
+     @Inject(method={"method_22973"}, at={@At(value="RETURN")}, cancellable=true)
+@@ -51,7 +51,7 @@
+         }
+         float far = Math.max(0.05f, this.field_4025 * 4.0f);
+         Matrix4f projection = new Matrix4f().setPerspective((float)Math.toRadians(fov), module.ratio.getValue().floatValue(), 0.05f, far);
+-        cir.setReturnValue((Object)projection);
++        cir.setReturnValue(projection);
+     }
+ 
+     @Inject(method={"method_3188"}, at={@At(value="TAIL")})
+--- a/src/main/java/mixin/render/MixinItemEntityRenderer.java
++++ b/src/main/java/mixin/render/MixinItemEntityRenderer.java
+@@ -102,9 +102,9 @@
+             poseStack.method_22907((Quaternionfc)class_7833.field_40716.rotation(weight * rot * ((float)Math.PI / 180)));
+             poseStack.method_22907((Quaternionfc)class_7833.field_40718.rotation(1.35f * rot * ((float)Math.PI / 180)));
+         }
+-        class_916.method_72986((class_4587)poseStack, (class_11659)submitNodeCollector, (int)itemEntityRenderState.field_61820, (class_10428)itemEntityRenderState, (class_5819)this.field_4725, (class_238)aABB);
++        class_916.method_72986((class_4587)poseStack, (class_11659)submitNodeCollector, (int)itemEntityRenderState.field_61820, (class_10428)itemEntityRenderState, (class_5819)(Object)this.field_4725, (class_238)aABB);
+         poseStack.method_22909();
+-        super.method_3936((class_10017)itemEntityRenderState, poseStack, submitNodeCollector, cameraRenderState);
++        super.method_3936(itemEntityRenderState, poseStack, submitNodeCollector, cameraRenderState);
+     }
+ }
+ 
+--- a/src/main/java/mixin/render/MixinItemStackTooltip.java
++++ b/src/main/java/mixin/render/MixinItemStackTooltip.java
+@@ -35,7 +35,7 @@
+         if (module == null || !module.isEnabled() || ((Optional)cir.getReturnValue()).isEmpty()) {
+             return;
+         }
+-        class_1799 stack = (class_1799)this;
++        class_1799 stack = (class_1799)(Object)this;
+         if (stack.method_31574(class_1802.field_8204) && !module.maps.getValue().booleanValue()) {
+             cir.setReturnValue(Optional.empty());
+         } else if (stack.method_31573(class_3489.field_54293) && !module.shulkers.getValue().booleanValue()) {
+--- a/src/main/java/mixin/render/MixinLevelRenderer.java
++++ b/src/main/java/mixin/render/MixinLevelRenderer.java
+@@ -167,7 +167,7 @@
+         if (module == null || !module.isEnabled() || OyVey.shaderManager == null) {
+             return;
+         }
+-        class_761 renderer = (class_761)this;
++        class_761 renderer = (class_761)(Object)this;
+         class_276 target = ((AccessorLevelRenderer)renderer).lalahack$getPersistentEntityOutlineTarget();
+         if (OyVey.shaderManager.renderEntityOutline(module, target)) {
+             ci.cancel();
+--- a/src/main/java/mixin/render/MixinLightTexture.java
++++ b/src/main/java/mixin/render/MixinLightTexture.java
+@@ -47,7 +47,7 @@
+     private void lalahack$noDarkness(class_1309 entity, float gamma, float partialTick, CallbackInfoReturnable<Float> cir) {
+         NoRenderModule module = NoRenderModule.getInstance();
+         if (module != null && NoRenderModule.option(module.darkness)) {
+-            cir.setReturnValue((Object)Float.valueOf(0.0f));
++            cir.setReturnValue(Float.valueOf(0.0f));
+         }
+     }
+ 
+--- a/src/main/java/mixin/render/MixinLivingEntityRendererChams.java
++++ b/src/main/java/mixin/render/MixinLivingEntityRendererChams.java
+@@ -54,7 +54,7 @@
+             }
+             if (deadAlpha < 255 && state instanceof class_10042) {
+                 class_10042 living = (class_10042)state;
+-                renderType = class_12249.method_75980((class_2960)this.method_3885(living), (boolean)true);
++                renderType = class_12249.method_75980((class_2960)(Object)this.method_3885(living), (boolean)true);
+             }
+             tint = class_9848.method_61322((int)tint, (int)class_9848.method_61324((int)deadAlpha, (int)255, (int)255, (int)255));
+             collector.method_73490(model, state, pose, renderType, light, overlay, tint, sprite, outlineColor, crumbling);
+@@ -66,7 +66,7 @@
+             int alphaColor = module.getModelAlphaColor();
+             if (class_9848.method_61320((int)alphaColor) < 255 && state instanceof class_10042) {
+                 class_10042 living = (class_10042)state;
+-                renderType = class_12249.method_75980((class_2960)this.method_3885(living), (boolean)true);
++                renderType = class_12249.method_75980((class_2960)(Object)this.method_3885(living), (boolean)true);
+             }
+             tint = class_9848.method_61322((int)tint, (int)alphaColor);
+         }
+--- a/src/main/java/mixin/render/MixinMinecraft.java
++++ b/src/main/java/mixin/render/MixinMinecraft.java
+@@ -66,12 +66,12 @@
+ 
+     @Inject(method={"method_76795(Lnet/minecraft/class_437;Z)V"}, at={@At(value="HEAD")})
+     private void lalahack$markManualDisconnshouldEntityAppearGlowect(class_437 screen, boolean waitForServer, CallbackInfo ci) {
+-        SilentDisconnectModule.markManualDisconnect((class_310)this);
++        SilentDisconnectModule.markManualDisconnect((class_310)(Object)this);
+     }
+ 
+     @Inject(method={"method_18096(Lnet/minecraft/class_437;ZZ)V"}, at={@At(value="HEAD")})
+     private void lalahack$markManualDisconnectWithProgress(class_437 screen, boolean waitForServer, boolean closeConnection, CallbackInfo ci) {
+-        SilentDisconnectModule.markManualDisconnect((class_310)this);
++        SilentDisconnectModule.markManualDisconnect((class_310)(Object)this);
+     }
+ 
+     @Shadow
+@@ -80,7 +80,7 @@
+     @Inject(method={"method_1523"}, at={@At(value="HEAD")})
+     private void lalahack$runTickPre(boolean tick, CallbackInfo ci) {
+         Util.EVENT_BUS.post(new RunGameLoopEvent.Pre());
+-        class_310 mc = (class_310)this;
++        class_310 mc = (class_310)(Object)this;
+         if (mc.method_22683() != null) {
+             String newText;
+             if (!this.lalahack$iconApplied) {
+@@ -105,7 +105,7 @@
+         if (animatedPrefix == null) {
+             animatedPrefix = LALAHACK$FULL_TEXT;
+         }
+-        cir.setReturnValue((Object)(animatedPrefix + "-4ca8bd2-1.0.4"));
++        cir.setReturnValue((animatedPrefix + "-4ca8bd2-1.0.4"));
+     }
+ 
+     @Inject(method={"method_1583"}, at={@At(value="HEAD")}, cancellable=true)
+@@ -123,12 +123,12 @@
+     @Inject(method={"method_27022"}, at={@At(value="RETURN")}, cancellable=true)
+     private void lalahack$selectShaderEntities(class_1297 entity, CallbackInfoReturnable<Boolean> cir) {
+         if (DeadESPModule.isFakeEntity(entity)) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+             return;
+         }
+-        class_310 mc = (class_310)this;
++        class_310 mc = (class_310)(Object)this;
+         if (mc.field_1755 != null && entity == mc.field_1724) {
+-            cir.setReturnValue((Object)false);
++            cir.setReturnValue(false);
+             return;
+         }
+         ShaderModule module = ShaderModule.getInstance();
+@@ -137,7 +137,7 @@
+             if (selected && OyVey.shaderManager != null) {
+                 OyVey.shaderManager.markEntityMaskRequested();
+             }
+-            cir.setReturnValue((Object)selected);
++            cir.setReturnValue(selected);
+         }
+     }
+ 
+@@ -176,7 +176,7 @@
+             GLFWImage.Buffer imageBuffer = GLFWImage.malloc((int)1);
+             GLFWImage glfwImage = GLFWImage.malloc();
+             glfwImage.set(width, height, buffer);
+-            imageBuffer.put(0, (Struct)glfwImage);
++            imageBuffer.put(0, glfwImage);
+             GLFW.glfwSetWindowIcon((long)windowHandle, (GLFWImage.Buffer)imageBuffer);
+             imageBuffer.free();
+             glfwImage.free();
+--- a/src/main/java/mixin/render/MixinMinecraftAntiCrash.java
++++ b/src/main/java/mixin/render/MixinMinecraftAntiCrash.java
+@@ -26,7 +26,7 @@
+                 original.call(new Object[]{tick});
+             }
+             catch (Throwable throwable) {
+-                if (AntiCrashModule.recover((class_310)this, throwable)) break block3;
++                if (AntiCrashModule.recover((class_310)(Object)this, throwable)) break block3;
+                 if (throwable instanceof Error) {
+                     Error error = (Error)throwable;
+                     throw error;
+--- a/src/main/java/mixin/render/MixinModelFeatureRendererChams.java
++++ b/src/main/java/mixin/render/MixinModelFeatureRendererChams.java
+@@ -86,7 +86,7 @@
+         this.field_61827.method_23760().method_66521(submit.comp_4504());
+         try {
+             int outlineColor;
+-            boolean fillThroughWall;
++            
+             boolean outline;
+             boolean deferred = ChamsRenderQueue.isActive();
+             if (deferred) {
+@@ -97,7 +97,7 @@
+             model.method_2819(submit.comp_4506());
+             boolean fill = isChams ? module.shouldFill() : crystal.shouldFill();
+             boolean bl2 = outline = isChams ? module.shouldOutline() : crystal.shouldOutline();
+-            boolean bl3 = isChams ? module.throughWall.getValue() : (fillThroughWall = !crystal.shouldFillDepth());
++            boolean fillThroughWall = isChams ? module.throughWall.getValue() : !crystal.shouldFillDepth();
+             boolean outlineThroughWall = isChams ? module.throughWall.getValue() : !crystal.shouldOutlineDepth();
+             int fillColor = isChams ? module.getFillColor() : crystal.getFillColor();
+             int n = outlineColor = isChams ? module.getOutlineColor() : crystal.getOutlineColor();
+--- a/src/main/java/mixin/render/MixinPlayerTabOverlay.java
++++ b/src/main/java/mixin/render/MixinPlayerTabOverlay.java
+@@ -43,7 +43,7 @@
+             result = result.method_27661().method_27692(class_124.field_1060);
+         }
+         if (result != original) {
+-            cir.setReturnValue((Object)result);
++            cir.setReturnValue(result);
+         }
+     }
+ }
+--- a/src/main/java/mixin/render/gui/MixinAbstractButton.java
++++ b/src/main/java/mixin/render/gui/MixinAbstractButton.java
+@@ -25,7 +25,7 @@
+ public abstract class MixinAbstractButton {
+     @Inject(method={"method_75794"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$drawEarthhackTitleButton(class_332 graphics, CallbackInfo ci) {
+-        class_4264 button = (class_4264)this;
++        class_4264 button = (class_4264)(Object)this;
+         if (MainMenuShaderRenderer.drawButton(graphics, button.method_46426(), button.method_46427(), button.method_25368(), button.method_25364(), button.method_75798())) {
+             ci.cancel();
+         }
+--- a/src/main/java/mixin/render/gui/MixinCommandSuggestions.java
++++ b/src/main/java/mixin/render/gui/MixinCommandSuggestions.java
+@@ -67,7 +67,7 @@
+         }
+         stringReader.skip();
+         CommandDispatcher<CommandManager> dispatcher = OyVey.commandManager.getDispatcher();
+-        this.field_21610 = parse = dispatcher.parse(stringReader, (Object)OyVey.commandManager);
++        this.field_21610 = parse = dispatcher.parse(stringReader, OyVey.commandManager);
+         if (this.field_21612 == null || !this.field_21614) {
+             this.field_21611 = dispatcher.getCompletionSuggestions(parse, this.field_21599.method_1881());
+             this.field_21611.thenRun(() -> {
+--- a/src/main/java/mixin/render/gui/MixinScreen.java
++++ b/src/main/java/mixin/render/gui/MixinScreen.java
+@@ -85,7 +85,7 @@
+ 
+     @Unique
+     private boolean lalahack$shouldCancelScreenBackground() {
+-        boolean isContainer = this instanceof class_465;
++        boolean isContainer = (Object)this instanceof class_465;
+         boolean isPause = this.method_25421();
+         return isContainer && NoRenderModule.noContainerBackground() || isPause && NoRenderModule.noPauseBackground();
+     }
+--- a/src/main/java/mixin/world/MixinBlockStateBase.java
++++ b/src/main/java/mixin/world/MixinBlockStateBase.java
+@@ -34,14 +34,14 @@
+     @Inject(method={"method_26220(Lnet/minecraft/class_1922;Lnet/minecraft/class_2338;)Lnet/minecraft/class_265;"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$noCollide(class_1922 level, class_2338 pos, CallbackInfoReturnable<class_265> cir) {
+         if (MixinBlockStateBase.shouldRemoveCollision(pos)) {
+-            cir.setReturnValue((Object)class_259.method_1073());
++            cir.setReturnValue(class_259.method_1073());
+         }
+     }
+ 
+     @Inject(method={"method_26194(Lnet/minecraft/class_1922;Lnet/minecraft/class_2338;Lnet/minecraft/class_3726;)Lnet/minecraft/class_265;"}, at={@At(value="HEAD")}, cancellable=true)
+     private void lalahack$noCollideWithContext(class_1922 level, class_2338 pos, class_3726 context, CallbackInfoReturnable<class_265> cir) {
+         if (MixinBlockStateBase.shouldRemoveCollision(pos)) {
+-            cir.setReturnValue((Object)class_259.method_1073());
++            cir.setReturnValue(class_259.method_1073());
+         }
+     }
+ 
+--- a/src/main/java/mixin/world/MixinClientLevel.java
++++ b/src/main/java/mixin/world/MixinClientLevel.java
+@@ -41,7 +41,7 @@
+ 
+     @Inject(method={"method_2945"}, at={@At(value="HEAD")})
+     private void lalahack$onRemoveEntity(int entityId, class_1297.class_5529 reason, CallbackInfo ci) {
+-        class_1297 entity = ((class_638)this).method_8469(entityId);
++        class_1297 entity = ((class_638)(Object)this).method_8469(entityId);
+         if (entity != null) {
+             Util.EVENT_BUS.post(new RemoveEntityEvent(entity, reason));
+         }

@@ -1,0 +1,19 @@
+[PASS] Double command parsing retains numeric type
+[PASS] Double command range validation
+[PASS] Integer command parsing
+[PASS] Float command parsing
+[PASS] Long command parsing
+[PASS] Generic greedy parser returns Integer[]
+[PASS] Enum anonymous subclass and case-insensitive parser
+[PASS] Enum cycling wraps without erasing type
+[PASS] Private listener LambdaMetafactory dispatch
+[PASS] LRC multi-tag ordering and precision
+[PASS] LRC lyric timeline lookup
+[PASS] LRC empty input
+[PASS] Original glow shader fixture packaged
+[PASS] Glow shader left unchanged
+[PASS] Original circle shader fixture packaged
+[PASS] Real shader sampling uniform restoration
+[PASS] Shader transform retains source lines
+[PASS] Mask occupancy transform retains shader entrypoint
+SELFTEST CHECKS=18 PASS

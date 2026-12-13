@@ -1,0 +1,54 @@
+# ---- Gradle ----
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+*.launch
+*.code-workspace
+
+# ---- Minecraft / Fabric 运行目录 ----
+run/
+runs/
+crash-reports/
+saves/
+resourcepacks/
+shaderpacks/
+mods/
+
+# ---- 日志（docs/logs 下的验收日志要保留，见下）----
+/logs/
+*.log
+!docs/logs/*.log
+!docs/logs/**
+
+# ---- Java / JVM ----
+*.class
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+*.swp
+*.swo
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini

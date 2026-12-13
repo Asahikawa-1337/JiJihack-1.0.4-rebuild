@@ -1,0 +1,213 @@
+[PASS] No duplicate JAR entries
+[PASS] JAR CRC and decompression integrity
+[PASS] Original mod identity preserved
+[PASS] Minecraft target version preserved
+[PASS] Expected 792 compiled main classes
+[PASS] All main classes are non-preview Java 21 bytecode
+[PASS] Module retained: AutoSpearModule
+[PASS] Module retained: AutoSpearPlusModule
+[PASS] Module retained: ElytraFlyModule
+[PASS] Module retained: ElytraFlyPlusModule
+[PASS] Plus module registration references retained
+[PASS] main entrypoint exists
+[PASS] client entrypoint exists
+[PASS] All 89 declared mixins packaged
+[PASS] Distribution access widener uses intermediary namespace
+[PASS] Distribution mapping namespace correct
+[PASS] All nine original nested dependencies declared
+[PASS] Nested dependency unchanged: catformat-core-2.1.0.jar
+[PASS] Nested dependency integrity: catformat-core-2.1.0.jar
+[PASS] Nested dependency unchanged: catformat-fabric-2.1.0.jar
+[PASS] Nested dependency integrity: catformat-fabric-2.1.0.jar
+[PASS] Nested dependency unchanged: core-3.5.2.jar
+[PASS] Nested dependency integrity: core-3.5.2.jar
+[PASS] Nested dependency unchanged: jlayer-1.0.1.4.jar
+[PASS] Nested dependency integrity: jlayer-1.0.1.4.jar
+[PASS] Nested dependency unchanged: jna-5.17.0.jar
+[PASS] Nested dependency integrity: jna-5.17.0.jar
+[PASS] Nested dependency unchanged: jna-platform-5.17.0.jar
+[PASS] Nested dependency integrity: jna-platform-5.17.0.jar
+[PASS] Nested dependency unchanged: skija-shared-0.116.5.jar
+[PASS] Nested dependency integrity: skija-shared-0.116.5.jar
+[PASS] Nested dependency unchanged: skija-windows-x64-0.116.5.jar
+[PASS] Nested dependency integrity: skija-windows-x64-0.116.5.jar
+[PASS] Nested dependency unchanged: types-0.2.0.jar
+[PASS] Nested dependency integrity: types-0.2.0.jar
+[PASS] All 169 original resource paths retained
+[PASS] Resource packaged: fabric.mod.json
+[PASS] Resource packaged: lalahack.accesswidener
+[PASS] Resource packaged: lalahack.mixins.json
+[PASS] Resource packaged: LICENSE_LaLaHack
+[PASS] Resource packaged: META-INF/MANIFEST.MF
+[PASS] Resource packaged: assets/lalahack/sounds.json
+[PASS] Resource packaged: assets/lalahack/cape/ciallo.png
+[PASS] Resource packaged: assets/lalahack/cape/creeper.png
+[PASS] Resource packaged: assets/lalahack/cape/haochen.png
+[PASS] Resource packaged: assets/lalahack/cape/monv.png
+[PASS] Resource packaged: assets/lalahack/cape/rinan.png
+[PASS] Resource packaged: assets/lalahack/cape/xingye.png
+[PASS] Resource packaged: assets/lalahack/cape/zhenxun.png
+[PASS] Resource packaged: assets/lalahack/font/borel-regular.ttf
+[PASS] Resource packaged: assets/lalahack/font/default.json
+[PASS] Resource packaged: assets/lalahack/font/default.ttf
+[PASS] Resource packaged: assets/lalahack/font/font.otf
+[PASS] Resource packaged: assets/lalahack/font/font.ttf
+[PASS] Resource packaged: assets/lalahack/font/hoprc.ttf
+[PASS] Resource packaged: assets/lalahack/font/hyw.ttf
+[PASS] Resource packaged: assets/lalahack/font/icon.ttf
+[PASS] Resource packaged: assets/lalahack/font/iconn.ttf
+[PASS] Resource packaged: assets/lalahack/font/icons.ttf
+[PASS] Resource packaged: assets/lalahack/font/jura-light.ttf
+[PASS] Resource packaged: assets/lalahack/font/lexend.json
+[PASS] Resource packaged: assets/lalahack/font/lexenddeca-regular.ttf
+[PASS] Resource packaged: assets/lalahack/font/misans.json
+[PASS] Resource packaged: assets/lalahack/font/osakachips.ttf
+[PASS] Resource packaged: assets/lalahack/font/urbanist-variablefont_wght.ttf
+[PASS] Resource packaged: assets/lalahack/lang/en_us.json
+[PASS] Resource packaged: assets/lalahack/lang/zh_cn.json
+[PASS] Resource packaged: assets/lalahack/sounds/armorwarn.ogg
+[PASS] Resource packaged: assets/lalahack/sounds/execute_final_strike.ogg
+[PASS] Resource packaged: assets/lalahack/sounds/hexagram_strike.ogg
+[PASS] Resource packaged: assets/lalahack/sounds/hexagram_strike_heavy.ogg
+[PASS] Resource packaged: assets/lalahack/sounds/totem_slash.ogg
+[PASS] Resource packaged: assets/lalahack/textures/shader.png
+[PASS] Resource packaged: assets/lalahack/textures/title.png
+[PASS] Resource packaged: assets/lalahack/win/TsfImeFix.dll
+[PASS] Resource packaged: assets/lalahack/font/next/google-sans-bold.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/google-sans-medium.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/google-sans-regular.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/google-sans-semibold.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/harmony.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/lira.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/material-symbols-rounded-fill.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/mi-sans-regular.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/minecraft-bold.otf
+[PASS] Resource packaged: assets/lalahack/font/next/minecraft-italic.otf
+[PASS] Resource packaged: assets/lalahack/font/next/minecraft-regular.ttf
+[PASS] Resource packaged: assets/lalahack/font/next/regular.otf
+[PASS] Resource packaged: assets/lalahack/font/next/regular_bold.otf
+[PASS] Resource packaged: assets/lalahack/font/next/regular_medium.otf
+[PASS] Resource packaged: assets/lalahack/font/next/regular_semi.otf
+[PASS] Resource packaged: assets/lalahack/font/next/solid.ttf
+[PASS] Resource packaged: assets/lalahack/shaders/core/rendertype_lines_smooth.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/rendertype_lines_smooth.vsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/skybox.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/skybox.vsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/sky_texture.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/sky_texture.vsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/world_font.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/core/world_font.vsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/bloom.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/chams-bloom.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/circle.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/color.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/flowers.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/fluid.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/glow.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/gradient.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/hand_mask_copy.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/lines.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/mask_occupancy.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/neon.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/smooth.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/soup.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/texture.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/earthhack/truchet.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/aurora.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/black_hole.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/bloom_blur_h.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/bloom_blur_v.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/cine.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/copy.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/dusk_sky.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/fullscreen.vsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/local.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/peak_sky/nebula.fsh
+[PASS] Resource packaged: assets/lalahack/shaders/sky/star.vert
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/bloom_composite.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/bloom_mask.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/earthhack_loading.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/earthhack_menu.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/earthhack_menu.vert
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/earthhack_menu_button.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/kawase_blur.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/motion_blur.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/passthrough.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/passthrough.vert
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/rounded_panel.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/rounded_panel_corners.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/rounded_rect.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/rounded_rect_corners.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/rounded_texture.frag
+[PASS] Resource packaged: assets/lalahack/shaders/strinova/screen_passthrough.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/background.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/bloom-horizontal.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/bloom-layout.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/bloom-sampling.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/bloom-vertical.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/bloom.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/blur.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/cache-bloom.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/cached.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/compose.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/composite.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/cube-direction.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/emission.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/fullscreen.vert
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/geometry.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/grade.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/integration.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/layer-compose.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/lens-cache.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/main.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/noise.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/orientation.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/parameters.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/rain.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/reconstruct.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/resample.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/scene.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/sparse.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/star-cache.frag
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/star-filter.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/trace.glsl
+[PASS] Resource packaged: assets/lalahack/shaders/sky/blackhole/visibility.glsl
+[PASS] Resource packaged: assets/lalahack/textures/halo/logo.png
+[PASS] Resource packaged: assets/lalahack/textures/healthwarn/warning.png
+[PASS] Resource packaged: assets/lalahack/textures/ho/hoprc.jpg
+[PASS] Resource packaged: assets/lalahack/textures/mob_effect/hoprc.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/circle.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/dollar.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/end_crystal2.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/firefly.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/heart.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/hitbubble.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/snowflake.png
+[PASS] Resource packaged: assets/lalahack/textures/particles/star.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/hoshino/layer0.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/hoshino/layer1.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/hoshino/layer2.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/serika/layer0.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/serika/layer1.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/shiroko/layer0.png
+[PASS] Resource packaged: assets/lalahack/textures/halo/shiroko/layer1.png
+[PASS] Resource packaged: assets/lalahack/textures/hud/elements/capture.png
+[PASS] Resource packaged: assets/lalahack/textures/sky/peak/nebula_sn3636.jpg
+[PASS] Resource packaged: assets/lalahack/textures/sky/peak/SOURCE.txt
+[PASS] Resource packaged: META-INF/jars/catformat-core-2.1.0.jar
+[PASS] Resource packaged: META-INF/jars/catformat-fabric-2.1.0.jar
+[PASS] Resource packaged: META-INF/jars/core-3.5.2.jar
+[PASS] Resource packaged: META-INF/jars/jlayer-1.0.1.4.jar
+[PASS] Resource packaged: META-INF/jars/jna-5.17.0.jar
+[PASS] Resource packaged: META-INF/jars/jna-platform-5.17.0.jar
+[PASS] Resource packaged: META-INF/jars/skija-shared-0.116.5.jar
+[PASS] Resource packaged: META-INF/jars/skija-windows-x64-0.116.5.jar
+[PASS] Resource packaged: META-INF/jars/types-0.2.0.jar
+[PASS] All resource content unchanged except expected Loom metadata/access-widener remap
+[PASS] Test and verifier classes excluded from runtime JAR
+[PASS] Original license retained
+CHECKS 208 PASS
+MD5 2f4659b81099f7f6487852d788da8589
+SHA256 f0ce5339949c851891e09aa07b9742b45dcc8de46bdac2d092ae1255d0e3299e
+SIZE 63129814
+LIMITATION: structure verification is not a Minecraft launch or behavior equivalence test.

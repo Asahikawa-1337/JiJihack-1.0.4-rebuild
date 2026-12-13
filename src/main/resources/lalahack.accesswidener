@@ -1,0 +1,12 @@
+accessWidener	v2	named
+accessible	field	net/minecraft/class_310	field_1752	I
+accessible	field	net/minecraft/class_2824	field_12870	I
+accessible	method	net/minecraft/class_2824$class_5906	method_34211	()Lnet/minecraft/class_2824$class_5907;
+accessible	class	net/minecraft/class_2824$class_5907
+accessible	field	net/minecraft/class_2824	field_12871	Lnet/minecraft/class_2824$class_5906;
+accessible	method	net/minecraft/class_636	method_2911	()V
+accessible	field	net/minecraft/class_3675$class_307	field_1674	Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+accessible	field	net/minecraft/class_746	field_3923	I
+accessible	field	net/minecraft/class_746	field_3941	F
+accessible	field	net/minecraft/class_746	field_3925	F
+accessible	method	net/minecraft/class_1665	method_65059	()Z

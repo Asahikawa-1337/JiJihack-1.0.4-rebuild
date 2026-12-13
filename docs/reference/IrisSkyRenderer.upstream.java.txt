@@ -1,0 +1,96 @@
+package me.alpha432.oyvey.util.render.sky;
+
+import com.mojang.blaze3d.opengl.GlDevice;
+import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
+import me.alpha432.oyvey.OyVey;
+import me.alpha432.oyvey.util.render.IrisHandShaderCompat;
+import net.minecraft.client.Minecraft;
+import org.joml.Matrix4f;
+
+import static org.lwjgl.opengl.GL30C.*;
+
+public final class IrisSkyRenderer implements AutoCloseable {
+    private TextureTarget skyTarget;
+    private boolean failureLogged;
+
+    public boolean isActive() {
+        try {
+            return IrisHandShaderCompat.isShaderPackActive();
+        } catch (ReflectiveOperationException exception) {
+            report(exception);
+            return false;
+        }
+    }
+
+    public boolean renderCube(Matrix4f view, Runnable draw) {
+        var main = Minecraft.getInstance().getMainRenderTarget();
+        var oldColor = RenderSystem.outputColorTextureOverride;
+        var oldDepth = RenderSystem.outputDepthTextureOverride;
+        var modelView = RenderSystem.getModelViewStack();
+        modelView.pushMatrix();
+        try (SkyRenderState state = new SkyRenderState();
+             var ignored = IrisHandShaderCompat.pauseShaderOverrides()) {
+            if (IrisHandShaderCompat.isShadowPass()) return true;
+            if (skyTarget == null) skyTarget = new TextureTarget("lalahack iris sky", main.width, main.height, true);
+            else if (skyTarget.width != main.width || skyTarget.height != main.height) skyTarget.resize(main.width, main.height);
+            RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(
+                    skyTarget.getColorTexture(), 0, skyTarget.getDepthTexture(), 1.0);
+            RenderSystem.outputColorTextureOverride = skyTarget.getColorTextureView();
+            RenderSystem.outputDepthTextureOverride = skyTarget.getDepthTextureView();
+            modelView.set(view).setTranslation(0, 0, 0);
+            draw.run();
+
+            if (!IrisHandShaderCompat.bindWorldTarget()) return false;
+            if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+                throw new IllegalStateException("Incomplete Iris sky destination");
+            }
+            int destination = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
+            var color = (GlTexture) skyTarget.getColorTexture();
+            var depth = (GlTexture) skyTarget.getDepthTexture();
+            int source = color.getFbo(((GlDevice) RenderSystem.getDevice()).directStateAccess(), depth);
+            GlStateManager._glBindFramebuffer(GL_DRAW_FRAMEBUFFER, destination);
+            GlStateManager._glBindFramebuffer(GL_READ_FRAMEBUFFER, source);
+            SkyGL.disableScissor();
+            glBlitFramebuffer(0, 0, main.width, main.height, 0, 0, main.width, main.height,
+                    GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            failureLogged = false;
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            report(exception);
+            return false;
+        } finally {
+            RenderSystem.outputColorTextureOverride = oldColor;
+            RenderSystem.outputDepthTextureOverride = oldDepth;
+            modelView.popMatrix();
+        }
+    }
+
+    public boolean renderBlackHole(BlackHoleSkyRenderer renderer, int width, int height, int depth,
+                                   Matrix4f view, Matrix4f projection, double speed, double budget) {
+        try (SkyRenderState state = new SkyRenderState()) {
+            if (!IrisHandShaderCompat.bindWorldTarget()) return false;
+            SkyGL.viewport(0, 0, width, height);
+            return renderer.render(width, height, depth, view, projection, speed, budget, true);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            report(exception);
+            return false;
+        }
+    }
+
+    private void report(Exception exception) {
+        if (!failureLogged) {
+            failureLogged = true;
+            OyVey.LOGGER.error("Could not render Ambience sky into Iris", exception);
+        }
+    }
+
+    @Override
+    public void close() {
+        if (skyTarget != null) skyTarget.destroyBuffers();
+        skyTarget = null;
+        failureLogged = false;
+    }
+}

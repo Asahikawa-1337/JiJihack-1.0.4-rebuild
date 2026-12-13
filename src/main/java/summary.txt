@@ -1,0 +1,16 @@
+Summary for C:/Users/Evelyn/Downloads/JiJihack-1.0.4-AutoSpearPlus-ElytraFlyPlus.jar
+Decompiled with CFR 0.152
+
+
+me.alpha432.oyvey.util.music.MusicPlayerService
+----------------------------
+
+lambda$playFromInternal$0(long me.alpha432.oyvey.util.music.NeteaseSong long )
+  Unable to fully structure code
+
+
+me.alpha432.oyvey.util.render.sky.IrisSkyRenderer
+----------------------------
+
+renderCube(org.joml.Matrix4f java.lang.Runnable )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 3 blocks at once

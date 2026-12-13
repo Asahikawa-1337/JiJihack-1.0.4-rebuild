@@ -1,0 +1,62 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.14.10
+
+> Task :clean UP-TO-DATE
+> Task :dumpCompileClasspath
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :remapJar
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :rebuildSelfTest
+[PASS] Double command parsing retains numeric type
+[PASS] Double command range validation
+[PASS] Integer command parsing
+[PASS] Float command parsing
+[PASS] Long command parsing
+[PASS] Generic greedy parser returns Integer[]
+[PASS] Enum anonymous subclass and case-insensitive parser
+[PASS] Enum cycling wraps without erasing type
+[PASS] Private listener LambdaMetafactory dispatch
+[PASS] LRC multi-tag ordering and precision
+[PASS] LRC lyric timeline lookup
+[PASS] LRC empty input
+[PASS] Original glow shader fixture packaged
+[PASS] Glow shader left unchanged
+[PASS] Original circle shader fixture packaged
+[PASS] Real shader sampling uniform restoration
+[PASS] Shader transform retains source lines
+[PASS] Mask occupancy transform retains shader entrypoint
+SELFTEST CHECKS=18 PASS
+
+> Task :test
+> Task :validateAccessWidener UP-TO-DATE
+
+> Task :verifyBytecode
+BYTECODE TOTAL=792 OK=792 FAIL=0
+
+> Task :check
+> Task :remapSourcesJar
+> Task :assemble
+> Task :build
+
+[Incubating] Problems report is available at: file:///root/projects/JiJihack-1.0.4-rebuild/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 46s
+14 actionable tasks: 12 executed, 2 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.4.1/userguide/configuration_cache_enabling.html
