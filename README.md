@@ -1,6 +1,6 @@
 # JiJihack 1.0.4 · Rebuild
 
-[![build](https://github.com/YOUR_NAME/YOUR_REPO/actions/workflows/build.yml/badge.svg)](https://github.com/YOUR_NAME/YOUR_REPO/actions/workflows/build.yml)
+[![build](https://github.com/Asahikawa-1337/JiJihack-1.0.4-rebuild/actions/workflows/build.yml/badge.svg)](https://github.com/Asahikawa-1337/JiJihack-1.0.4-rebuild/actions/workflows/build.yml)
 
 把一份 **CFR 反编译**出来的 Minecraft 1.21.11 Fabric 客户端，修回成能 `gradlew build` 的完整工程。
 
